@@ -2,8 +2,9 @@ import type { ReactNode } from "react";
 
 /**
  * Full-width autoplaying, muted background video with an optional overlay.
- * Expects `/videos/<name>-720.mp4`, `/videos/<name>-1080.mp4` and
- * `/videos/<name>-poster.jpg`: phones get the 720p file, larger screens 1080p.
+ * Expects `/videos/<name>-720.mp4`, `-1080.mp4`, `-1440.mp4` (HEVC) and
+ * `-poster.jpg`: phones get 720p, large or retina screens 1440p when the
+ * browser can play HEVC, and everything else 1080p.
  */
 export function HeroVideo({
   name,
@@ -31,6 +32,11 @@ export function HeroVideo({
           src={`${base}-720.mp4`}
           type="video/mp4"
           media="(max-width: 767px)"
+        />
+        <source
+          src={`${base}-1440.mp4`}
+          type='video/mp4; codecs="hvc1.1.6.L150.B0"'
+          media="(min-width: 1921px), (min-width: 1024px) and (min-resolution: 1.5dppx)"
         />
         <source src={`${base}-1080.mp4`} type="video/mp4" />
       </video>
