@@ -36,7 +36,7 @@ export function Evaluation({ lang }: { lang: Lang }) {
             {t(<>Valoración <br /> <em>presencial</em></>, <>In-person<br /><em>evaluation</em></>)}
           </h2>
           <p className="mt-4 max-w-[13rem] text-[16px] leading-snug lg:text-xl">
-            {t("Agenda una cita con el Dr Victor Vazquez", "Book an appointment with Dr. Victor Vazquez")}
+            {t("Agenda una cita con el Dr Victor Vázquez", "Book an appointment with Dr. Victor Vázquez")}
           </p>
         </Link>
         {/* Decorative: clicks go through to the two options */}

@@ -29,7 +29,7 @@ const es = [
       },
       {
         q: "¿Qué ocurre en la valoración presencial?",
-        a: "En la consulta presencial en nuestro consultorio, el Dr. Victor Vazquez realiza una evaluación física integral, resuelve todas tus dudas a detalle y escucha tus expectativas. Además, te explica las técnicas quirúrgicas recomendadas, los tiempos de recuperación y los cuidados pre y postoperatorios, entregándote al finalizar un plan quirúrgico personalizado y su presupuesto exacto.",
+        a: "En la consulta presencial en nuestro consultorio, el Dr. Victor Vázquez realiza una evaluación física integral, resuelve todas tus dudas a detalle y escucha tus expectativas. Además, te explica las técnicas quirúrgicas recomendadas, los tiempos de recuperación y los cuidados pre y postoperatorios, entregándote al finalizar un plan quirúrgico personalizado y su presupuesto exacto.",
       },
     ],
   },
@@ -38,7 +38,7 @@ const es = [
     items: [
       {
         q: "¿Por qué necesito una valoración para saber el precio de un procedimiento?",
-        a: "Cada cuerpo es único. El Dr. Victor Vazquez diseña un plan quirúrgico personalizado basado en tu anatomía, las técnicas necesarias, el tiempo de quirófano y tus objetivos estéticos. Al no utilizar precios genéricos, garantizamos un presupuesto transparente y ajustado exactamente a lo que tu caso requiere.",
+        a: "Cada cuerpo es único. El Dr. Victor Vázquez diseña un plan quirúrgico personalizado basado en tu anatomía, las técnicas necesarias, el tiempo de quirófano y tus objetivos estéticos. Al no utilizar precios genéricos, garantizamos un presupuesto transparente y ajustado exactamente a lo que tu caso requiere.",
       },
       {
         q: "¿Cuentan con planes de financiamiento?",
@@ -87,7 +87,7 @@ const en: typeof es = [
       },
       {
         q: "What happens during the in-person evaluation?",
-        a: "During the in-person consultation at our office, Dr. Victor Vazquez performs a comprehensive physical evaluation, answers all your questions in detail and listens to your expectations. He also explains the recommended surgical techniques, recovery times and pre- and postoperative care, and at the end gives you a personalized surgical plan and its exact quote."
+        a: "During the in-person consultation at our office, Dr. Victor Vázquez performs a comprehensive physical evaluation, answers all your questions in detail and listens to your expectations. He also explains the recommended surgical techniques, recovery times and pre- and postoperative care, and at the end gives you a personalized surgical plan and its exact quote."
       }
     ]
   },
@@ -96,7 +96,7 @@ const en: typeof es = [
     items: [
       {
         q: "Why do I need an evaluation to know the price of a procedure?",
-        a: "Every body is unique. Dr. Victor Vazquez designs a personalized surgical plan based on your anatomy, the techniques required, the operating room time and your aesthetic goals. By not using generic prices, we guarantee a transparent quote adjusted exactly to what your case requires."
+        a: "Every body is unique. Dr. Victor Vázquez designs a personalized surgical plan based on your anatomy, the techniques required, the operating room time and your aesthetic goals. By not using generic prices, we guarantee a transparent quote adjusted exactly to what your case requires."
       },
       {
         q: "Do you offer financing plans?",

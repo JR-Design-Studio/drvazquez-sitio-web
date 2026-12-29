@@ -68,7 +68,7 @@ export function Procedures({ lang }: { lang: Lang }) {
 
       <div className="section-x py-12">
       <p className="mx-auto max-w-[62rem] text-center text-[17px] leading-snug text-navy lg:text-xl">
-        {t("VV Body Design es el conjunto de procedimientos, técnicas y tecnologías que selecciona el Dr Victor Vazquez para cada una de sus pacientes, tomando en cuenta sus antecedentes, anatomía única y objetivos. Todo desde una perspectiva de naturalidad, armonía y seguridad.", "VV Body Design is the set of procedures, techniques and technologies that Dr. Victor Vazquez selects for each of his patients, taking into account their medical history, unique anatomy and goals. All from a perspective of naturalness, harmony and safety.")}
+        {t("VV Body Design es el conjunto de procedimientos, técnicas y tecnologías que selecciona el Dr Victor Vázquez para cada una de sus pacientes, tomando en cuenta sus antecedentes, anatomía única y objetivos. Todo desde una perspectiva de naturalidad, armonía y seguridad.", "VV Body Design is the set of procedures, techniques and technologies that Dr. Victor Vázquez selects for each of his patients, taking into account their medical history, unique anatomy and goals. All from a perspective of naturalness, harmony and safety.")}
       </p>
       </div>
 

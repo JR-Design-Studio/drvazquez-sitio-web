@@ -47,20 +47,20 @@ export const blogHref = (lang: Lang, slug?: string) =>
   i18n(lang).to("/blog") + (slug ? `/${slug}` : "");
 
 /**
- * The same page in the other language. Blog articles keep their address after
- * the prefix; the article page redirects it to the translated one.
+ * The same page in the other language. Accepts both public addresses and the
+ * folder ones seen while prerendering (/es/contacto, /en/contacto). Articles
+ * keep their slug; the article page redirects it to the translated one.
  */
 export function switchLanguage(pathname: string): { lang: Lang; href: string } {
-  const english = pathname === "/en" || pathname.startsWith("/en/");
-  const article = pathname.match(/^(?:\/en)?\/blog\/(.+)$/);
-  if (english) {
-    const es = Object.entries(ROUTES).find(([, en]) => en === pathname)?.[0];
-    return { lang: "es", href: article ? `/blog/${article[1]}` : (es ?? "/") };
-  }
-  return {
-    lang: "en",
-    href: article ? `/en/blog/${article[1]}` : (ROUTES[pathname as Route] ?? "/en"),
-  };
+  const lang: Lang = /^\/en(\/|$)/.test(pathname) ? "es" : "en";
+  const { to } = i18n(lang);
+  const slug = pathname.match(/^(?:\/en|\/es)?\/blog\/([^/]+)$/)?.[1];
+  if (slug) return { lang, href: blogHref(lang, slug) };
+  const path = pathname.replace(/^\/(en|es)(?=\/|$)/, "") || "/";
+  const route = (Object.keys(ROUTES) as Route[]).find(
+    (es) => es === path || ROUTES[es] === pathname,
+  );
+  return { lang, href: to(route ?? "/") };
 }
 
 export const BLOG_TEXT = {
