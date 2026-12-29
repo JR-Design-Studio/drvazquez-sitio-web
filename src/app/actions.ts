@@ -1,5 +1,6 @@
 "use server";
 
+import { contactEmail } from "@/lib/contact-email";
 import { i18n } from "@/lib/i18n";
 import { CONTACT_EMAIL } from "@/lib/site";
 
@@ -21,7 +22,7 @@ export async function sendContact(
     const value = formData.get(name);
     return typeof value === "string" ? value.trim() : "";
   };
-  const { lang, t } = i18n(text("idioma") === "en" ? "en" : "es");
+  const { t } = i18n(text("idioma") === "en" ? "en" : "es");
   const values = {
     nombre: text("nombre").replace(/\s+/g, " "),
     correo: text("correo"),
@@ -68,8 +69,7 @@ export async function sendContact(
         from,
         to: [process.env.CONTACT_TO_EMAIL || CONTACT_EMAIL],
         reply_to: values.correo,
-        subject: `Contacto web: ${values.nombre}`,
-        text: `Nombre: ${values.nombre}\nCorreo: ${values.correo}\nIdioma: ${lang === "en" ? "inglés" : "español"}\n\n${values.mensaje}`,
+        ...contactEmail(values),
       }),
       signal: AbortSignal.timeout(10_000),
     });
