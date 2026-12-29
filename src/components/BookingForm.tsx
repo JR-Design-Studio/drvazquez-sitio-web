@@ -336,7 +336,7 @@ export function BookingForm({ lang, testMode }: { lang: Lang; testMode: boolean 
         </fieldset>
       </div>
 
-      <div className="mt-12 grid gap-5 text-[17px] md:max-w-[60%]">
+      <div className="mt-12 grid gap-5 text-[17px] md:max-w-[calc(50%-1rem)] lg:max-w-[calc(50%-1.25rem)]">
         <div className="grid gap-5 sm:grid-cols-2">
           <label className="block">
             {t("Nombre(s)", "First name")}
@@ -409,7 +409,7 @@ export function BookingForm({ lang, testMode }: { lang: Lang; testMode: boolean 
         </div>
       </div>
 
-      <div className="mt-10 grid items-end gap-8 md:grid-cols-[60%_1fr]">
+      <div className="mt-10 grid items-end gap-8 md:grid-cols-2 lg:gap-x-10">
         <section className="bg-paper/70 text-[17px]">
           <h2 className="font-bold">{t("Detalles de la orden", "Order details")}</h2>
           <dl className="mt-3">
