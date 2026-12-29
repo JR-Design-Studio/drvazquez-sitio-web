@@ -32,7 +32,7 @@ export async function bookWithoutPayment(language: Lang, start: string, formData
   let approved: boolean;
   try {
     const day = String(start).slice(0, 10);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !(await freeSlots(day.slice(0, 7)))[day]?.includes(start)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !(await freeSlots(day.slice(0, 7), lang))[day]?.includes(start)) {
       updateTag(SLOTS_TAG);
       return {
         ok: false,

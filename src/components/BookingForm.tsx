@@ -92,13 +92,13 @@ export function BookingForm({ lang, testMode }: { lang: Lang; testMode: boolean 
     const save = (value: Slots | "error") => {
       if (current) setSlotsByMonth((all) => ({ ...all, [month]: value }));
     };
-    fetch(`/api/horarios?mes=${month}`)
+    fetch(`/api/horarios?mes=${month}&idioma=${lang}`)
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`${res.status}`))))
       .then(save, () => save("error"));
     return () => {
       current = false;
     };
-  }, [month, loaded]);
+  }, [month, loaded, lang]);
 
   const showErrors = (form: HTMLFormElement, found: BookingErrors) => {
     setErrors(found);

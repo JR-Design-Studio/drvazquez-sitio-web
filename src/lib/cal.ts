@@ -1,14 +1,22 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { monthDays, TIME_ZONE, type Slots } from "./agenda";
+import type { Lang } from "./i18n";
 
-/* Cal.com account and event type that hold the clinic's availability. */
+/*
+ * Cal.com account and its event types. There is one per language, because each
+ * has a single title and reminder text; both share the clinic's calendar, so a
+ * time booked in one is taken in the other. Keep their length and notice equal.
+ */
 const USERNAME = process.env.CAL_USERNAME || "dr-victor-vazquez-wvv61i";
-const EVENT_SLUG = process.env.CAL_EVENT_SLUG || "valoracion-presencial";
+const EVENT_SLUG: Record<Lang, string> = {
+  es: process.env.CAL_EVENT_SLUG || "valoracion-presencial",
+  en: process.env.CAL_EVENT_SLUG_EN || "in-person-evaluation",
+};
 
 export const SLOTS_TAG = "horarios";
 
 /** Free times of a month (YYYY-MM). Throws when Cal.com can't answer. */
-export async function freeSlots(month: string): Promise<Slots> {
+export async function freeSlots(month: string, lang: Lang): Promise<Slots> {
   "use cache";
   // Short, so a time that was just taken disappears soon
   cacheLife({ stale: 0, revalidate: 30, expire: 120 });
@@ -17,7 +25,7 @@ export async function freeSlots(month: string): Promise<Slots> {
   const days = monthDays(month);
   const query = new URLSearchParams({
     username: USERNAME,
-    eventTypeSlug: EVENT_SLUG,
+    eventTypeSlug: EVENT_SLUG[lang],
     start: days[0],
     // One extra day: Cal.com reads these dates as UTC, behind which the clinic runs
     end: new Date(Date.parse(days[days.length - 1]) + 86_400_000).toISOString().slice(0, 10),
@@ -64,11 +72,11 @@ export async function createBooking(attendee: {
   name: string;
   email: string;
   phoneNumber: string;
-  language: "es" | "en";
+  language: Lang;
 }, start: string) {
   const booking = await post("bookings", {
     username: USERNAME,
-    eventTypeSlug: EVENT_SLUG,
+    eventTypeSlug: EVENT_SLUG[attendee.language],
     start: new Date(start).toISOString(),
     attendee: { ...attendee, timeZone: TIME_ZONE },
   });
