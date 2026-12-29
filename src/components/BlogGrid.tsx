@@ -1,13 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { CroppedImage } from "./CroppedImage";
+import { ArticleCard } from "./ArticleCard";
 import { ARTICLES, CATEGORIES } from "@/lib/blog";
 
 /** Category filter + article cards. */
 export function BlogGrid() {
   const [category, setCategory] = useState<string | null>(null);
-  const articles = ARTICLES.filter((a) => !category || a.category === category);
+  const articles = category
+    ? ARTICLES.filter((a) => a.categories.includes(category))
+    : ARTICLES.slice(1); // the featured one is already at the top of the page;
 
   return (
     <>
@@ -31,22 +33,8 @@ export function BlogGrid() {
       </h2>
       <ul className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8" aria-live="polite">
         {articles.map((a) => (
-          <li key={a.id} className="bg-paper shadow-card">
-            <div className="relative">
-              <CroppedImage
-                asset={a.asset}
-                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-              />
-              <span className="absolute top-[6%] left-[4%] flex h-[13%] min-w-[42%] items-center justify-center bg-mist px-3 text-[14px] text-white">
-                {a.category}
-              </span>
-            </div>
-            <div className="min-h-40 p-5">
-              <h3 className="font-serif text-[28px] leading-[1.05] lg:text-[32px]">
-                {a.title}
-              </h3>
-              {a.text && <p className="mt-2 text-[15px] leading-snug">{a.text}</p>}
-            </div>
+          <li key={a.id}>
+            <ArticleCard article={a} />
           </li>
         ))}
       </ul>
