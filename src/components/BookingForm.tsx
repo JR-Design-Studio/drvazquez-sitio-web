@@ -8,14 +8,15 @@ import {
   ZONES,
   type DayStatus,
 } from "@/lib/agenda";
+import { i18n, type Lang } from "@/lib/i18n";
 import { whatsappUrl } from "@/lib/site";
 import { FIELD } from "./ContactForm";
 
-const WEEKDAYS = ["L", "M", "M", "J", "V", "S", "D"];
-const STATUS: { id: DayStatus; label: string; color: string }[] = [
-  { id: "disponible", label: "Disponible", color: "bg-[#6fdc5c]" },
-  { id: "pocos", label: "Pocos lugares", color: "bg-[#ffd84d]" },
-  { id: "lleno", label: "No hay cupo", color: "bg-[#ff5757]" },
+const WEEKDAYS = { es: "LMMJVSD", en: "MTWTFSS" };
+const STATUS: { id: DayStatus; label: string; en: string; color: string }[] = [
+  { id: "disponible", label: "Disponible", en: "Available", color: "bg-[#6fdc5c]" },
+  { id: "pocos", label: "Pocos lugares", en: "Few spots left", color: "bg-[#ffd84d]" },
+  { id: "lleno", label: "No hay cupo", en: "Fully booked", color: "bg-[#ff5757]" },
 ];
 const MAX_MONTHS_AHEAD = 5;
 
@@ -30,7 +31,10 @@ const useToday = () =>
     () => null,
   );
 
-export function BookingForm() {
+export function BookingForm({ lang }: { lang: Lang }) {
+  const { t } = i18n(lang);
+  const locale = lang === "en" ? "en-US" : "es-MX";
+  const service = t(SERVICE.name, SERVICE.en);
   const todayKey = useToday();
   const [monthOffset, setMonthOffset] = useState(0);
   const [day, setDay] = useState<Date | null>(null);
@@ -52,12 +56,12 @@ export function BookingForm() {
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!day || !slot) {
-      setError("Elige un día y un horario para continuar.");
+      setError(t("Elige un día y un horario para continuar.", "Choose a day and a time to continue."));
       return;
     }
     setError("");
     const data = new FormData(e.currentTarget);
-    const date = day.toLocaleDateString("es-MX", {
+    const date = day.toLocaleDateString(locale, {
       weekday: "long",
       day: "numeric",
       month: "long",
@@ -65,7 +69,10 @@ export function BookingForm() {
     });
     setConfirmUrl(
       whatsappUrl(
-        `Hola, soy ${data.get("nombre")} ${data.get("apellido")}. Quiero agendar una ${SERVICE.name.toLowerCase()} (${data.get("zona")}) el ${date} a las ${slot}.`,
+        t(
+          `Hola, soy ${data.get("nombre")} ${data.get("apellido")}. Quiero agendar una ${service.toLowerCase()} (${data.get("zona")}) el ${date} a las ${slot}.`,
+          `Hello, I am ${data.get("nombre")} ${data.get("apellido")}. I would like to book an ${service.toLowerCase()} (${data.get("zona")}) on ${date} at ${slot}.`,
+        ),
       ),
     );
   };
@@ -76,37 +83,37 @@ export function BookingForm() {
       <div className="grid gap-8 md:grid-cols-2 lg:gap-10">
         <div className="space-y-5 text-[17px]">
           <label className="block">
-            Elige tu servicio
+            {t("Elige tu servicio", "Choose your service")}
             <select name="servicio" className={FIELD}>
-              <option>{SERVICE.name}</option>
+              <option>{service}</option>
             </select>
           </label>
           <label className="block">
-            Zona a tratar
+            {t("Zona a tratar", "Area to treat")}
             <select name="zona" required defaultValue="" className={FIELD}>
               <option value="" disabled>
-                Selecciona una zona
+                {t("Selecciona una zona", "Select an area")}
               </option>
               {ZONES.map((z) => (
-                <option key={z}>{z}</option>
+                <option key={z.name}>{t(z.name, z.en)}</option>
               ))}
             </select>
           </label>
           <fieldset>
-            <legend>Horarios disponibles</legend>
+            <legend>{t("Horarios disponibles", "Available times")}</legend>
             <div className="mt-1 grid grid-cols-2 gap-2">
-              {TIME_SLOTS.map((t) => (
+              {TIME_SLOTS.map((time) => (
                 <button
-                  key={t}
+                  key={time}
                   type="button"
-                  aria-pressed={slot === t}
+                  aria-pressed={slot === time}
                   onClick={() => {
-                    setSlot(t);
+                    setSlot(time);
                     setConfirmUrl("");
                   }}
-                  className={`px-3 py-2 text-base text-white transition-colors ${slot === t ? "bg-navy ring-2 ring-navy ring-offset-2" : "bg-navy/70 hover:bg-navy"}`}
+                  className={`px-3 py-2 text-base text-white transition-colors ${slot === time ? "bg-navy ring-2 ring-navy ring-offset-2" : "bg-navy/70 hover:bg-navy"}`}
                 >
-                  {t}
+                  {time}
                 </button>
               ))}
             </div>
@@ -117,12 +124,12 @@ export function BookingForm() {
           <div className="min-h-[22rem] bg-navy/85 p-4 text-white sm:p-5">
             <div className="flex items-center justify-between">
               <p className="text-lg font-bold first-letter:uppercase" aria-live="polite">
-                {month?.toLocaleDateString("es-MX", { month: "long", year: "numeric" }) ?? "\u00a0"}
+                {month?.toLocaleDateString(locale, { month: "long", year: "numeric" }) ?? "\u00a0"}
               </p>
               <div className="flex gap-1 text-2xl leading-none">
                 <button
                   type="button"
-                  aria-label="Mes anterior"
+                  aria-label={t("Mes anterior", "Previous month")}
                   disabled={monthOffset === 0}
                   onClick={() => setMonthOffset((m) => m - 1)}
                   className="size-10 disabled:opacity-30"
@@ -131,7 +138,7 @@ export function BookingForm() {
                 </button>
                 <button
                   type="button"
-                  aria-label="Mes siguiente"
+                  aria-label={t("Mes siguiente", "Next month")}
                   disabled={monthOffset === MAX_MONTHS_AHEAD}
                   onClick={() => setMonthOffset((m) => m + 1)}
                   className="size-10 disabled:opacity-30"
@@ -141,7 +148,7 @@ export function BookingForm() {
               </div>
             </div>
             <div aria-hidden className="mt-2 grid grid-cols-7 border-b border-white/60 pb-2 text-center">
-              {WEEKDAYS.map((d, i) => (
+              {[...WEEKDAYS[lang]].map((d, i) => (
                 <span key={i}>{d}</span>
               ))}
             </div>
@@ -155,7 +162,7 @@ export function BookingForm() {
                     type="button"
                     disabled={status === "lleno"}
                     aria-pressed={selected}
-                    aria-label={d.toLocaleDateString("es-MX", { day: "numeric", month: "long" })}
+                    aria-label={d.toLocaleDateString(locale, { day: "numeric", month: "long" })}
                     style={i === 0 ? { gridColumnStart: ((d.getDay() + 6) % 7) + 1 } : undefined}
                     onClick={() => {
                       setDay(d);
@@ -174,7 +181,7 @@ export function BookingForm() {
             {STATUS.map((s) => (
               <li key={s.id} className="flex items-center gap-2">
                 <span className={`size-3 ${s.color}`} />
-                {s.label}
+                {t(s.label, s.en)}
               </li>
             ))}
           </ul>
@@ -184,46 +191,46 @@ export function BookingForm() {
       <div className="mt-12 grid gap-5 text-[17px] md:max-w-[60%]">
         <div className="grid gap-5 sm:grid-cols-2">
           <label className="block">
-            Nombre(s)
+            {t("Nombre(s)", "First name")}
             <input name="nombre" required autoComplete="given-name" className={FIELD} />
           </label>
           <label className="block">
-            Apellido(s)
+            {t("Apellido(s)", "Last name")}
             <input name="apellido" required autoComplete="family-name" className={FIELD} />
           </label>
         </div>
         <label className="block">
-          Fecha de Nacimiento
+          {t("Fecha de Nacimiento", "Date of birth")}
           <input name="nacimiento" type="date" required autoComplete="bday" className={`${FIELD} min-h-10 [color-scheme:dark]`} />
         </label>
         <label className="block">
-          Número de contacto
+          {t("Número de contacto", "Contact number")}
           <input name="telefono" type="tel" required autoComplete="tel" className={FIELD} />
         </label>
         <label className="block">
-          Correo electrónico
+          {t("Correo electrónico", "Email")}
           <input name="correo" type="email" required autoComplete="email" className={FIELD} />
         </label>
         <label className="flex items-center gap-3 font-bold">
           <input name="terminos" type="checkbox" required className="size-5 accent-navy" />
-          Acepto términos y condiciones
+          {t("Acepto términos y condiciones", "I accept the terms and conditions")}
         </label>
       </div>
 
       <div className="mt-10 grid items-end gap-8 md:grid-cols-[60%_1fr]">
         <section className="bg-paper/70 text-[17px]">
-          <h2 className="font-bold">Detalles de la orden</h2>
+          <h2 className="font-bold">{t("Detalles de la orden", "Order details")}</h2>
           <dl className="mt-3">
             <div className="flex justify-between gap-4">
-              <dt>{SERVICE.name}</dt>
+              <dt>{service}</dt>
               <dd>{money(SERVICE.price)}</dd>
             </div>
             <div className="flex justify-between gap-4">
-              <dt>Comisión de venta</dt>
+              <dt>{t("Comisión de venta", "Service fee")}</dt>
               <dd>{money(SERVICE.fee)}</dd>
             </div>
             <div className="mt-6 flex justify-between gap-4 border-t border-navy pt-3 font-bold">
-              <dt>Total</dt>
+              <dt>{t("Total", "Total")}</dt>
               <dd>{money(SERVICE.price + SERVICE.fee)}</dd>
             </div>
           </dl>
@@ -232,7 +239,7 @@ export function BookingForm() {
           type="submit"
           className="rounded-[5px] bg-navy px-8 py-3 text-[15px] font-bold text-cream transition-colors hover:bg-slate lg:text-[17px]"
         >
-          Proceder con el pago
+          {t("Proceder con el pago", "Proceed to payment")}
         </button>
       </div>
 
@@ -240,10 +247,9 @@ export function BookingForm() {
         {error && <p className="bg-paper p-4 font-bold text-[#b42318]">{error}</p>}
         {confirmUrl && (
           <div className="border border-navy bg-paper p-5">
-            <p className="font-bold">Tu cita todavía no está confirmada.</p>
+            <p className="font-bold">{t("Tu cita todavía no está confirmada.", "Your appointment is not confirmed yet.")}</p>
             <p className="mt-1">
-              El pago en línea aún no está disponible. Envíanos tu solicitud por
-              WhatsApp para confirmar el horario y recibir los datos de pago.
+              {t("El pago en línea aún no está disponible. Envíanos tu solicitud por WhatsApp para confirmar el horario y recibir los datos de pago.", "Online payment is not available yet. Send us your request on WhatsApp to confirm the time and receive the payment details.")}
             </p>
             <a
               href={confirmUrl}
@@ -251,7 +257,7 @@ export function BookingForm() {
               rel="noopener noreferrer"
               className="mt-4 inline-block rounded-[5px] bg-slate px-7 py-2.5 font-bold text-cream hover:bg-navy"
             >
-              Confirmar por WhatsApp
+              {t("Confirmar por WhatsApp", "Confirm on WhatsApp")}
             </a>
           </div>
         )}

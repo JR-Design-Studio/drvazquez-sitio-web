@@ -1,4 +1,4 @@
-export const FAQ = [
+const es = [
   {
     title: "Credenciales, seguridad y sedes",
     items: [
@@ -55,3 +55,63 @@ export const FAQ = [
     ],
   },
 ];
+
+const en: typeof es = [
+  {
+    title: "Credentials, safety and locations",
+    items: [
+      {
+        q: "Where does the doctor operate?",
+        a: "Dr. Víctor Manuel Vázquez Brambila performs plastic and aesthetic surgery in Guadalajara, Jalisco, and Tijuana, Baja California. Both locations have certified operating rooms and first-class hospital facilities to ensure maximum patient safety."
+      },
+      {
+        q: "Where is the doctor’s office?",
+        a: "For surgical evaluations and aesthetic skin treatments in Guadalajara, we see patients at Hospital Puerta de Hierro Andares (Office 501, Torre Elite, Zapopan). (Note: We will soon open our schedule and announce the exact location of our office in Tijuana.)"
+      },
+      {
+        q: "How do I know the procedure is performed by a certified specialist?",
+        a: "Medical safety is our priority. You can openly verify the doctor’s current credentials and certification directly in the official directory of the Mexican Council of Plastic, Aesthetic and Reconstructive Surgery (CMCPER) with certification number 2479."
+      }
+    ]
+  },
+  {
+    title: "Evaluation",
+    items: [
+      {
+        q: "How do I know if I am a candidate for an aesthetic procedure?",
+        a: "To find out if you are a candidate, we carry out a personalized medical evaluation (in person or online). During this process we review your medical history, your anatomical characteristics and your goals. With this information, Dr. Víctor Vázquez determines whether you are suitable for surgery and defines the safest, most appropriate surgical plan to achieve natural, harmonious results."
+      },
+      {
+        q: "How does the online evaluation work?",
+        a: "The online surgical evaluation is a quick process designed especially for out-of-town or international patients. You do not need to book an appointment: just complete our medical questionnaire and send a series of photographs following our instructions. Once we have all the information, Dr. Victor Vázquez personally evaluates your case and, within 24 to 48 hours, you will receive your preliminary diagnosis together with a detailed quote."
+      },
+      {
+        q: "What happens during the in-person evaluation?",
+        a: "During the in-person consultation at our office, Dr. Victor Vazquez performs a comprehensive physical evaluation, answers all your questions in detail and listens to your expectations. He also explains the recommended surgical techniques, recovery times and pre- and postoperative care, and at the end gives you a personalized surgical plan and its exact quote."
+      }
+    ]
+  },
+  {
+    title: "Quotes and payments",
+    items: [
+      {
+        q: "Why do I need an evaluation to know the price of a procedure?",
+        a: "Every body is unique. Dr. Victor Vazquez designs a personalized surgical plan based on your anatomy, the techniques required, the operating room time and your aesthetic goals. By not using generic prices, we guarantee a transparent quote adjusted exactly to what your case requires."
+      },
+      {
+        q: "Do you offer financing plans?",
+        a: "We do not work with external financing, but we offer a flexible partial payment scheme to make planning easier."
+      },
+      {
+        q: "Do you have agreements with any health insurance?",
+        a: "We do not have agreements with insurance companies. All our evaluation consultations, plastic surgeries and aesthetic treatments are handled exclusively as private care."
+      },
+      {
+        q: "Can I get an invoice?",
+        a: "Yes, we issue a tax invoice (factura) for all our services. We only ask that you request it and send your tax details within the first 24 hours after making your payment."
+      }
+    ]
+  }
+];
+
+export const FAQ = { es, en };

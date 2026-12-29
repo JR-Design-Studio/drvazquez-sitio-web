@@ -92,18 +92,6 @@ export const IMAGES = {
    * are relative to the original photo, so dropping the original in at the
    * same path is enough to finish it.
    */
-  blog: {
-    // 141:616
-    quantum: img("/images/abdomen/quantum.png", 2926, 4096, [0.0931, 0.244, 0.8251, 0.465], 384.1 / 304.9),
-    // 141:640 / 141:651 / 141:662 / 141:690
-    lipoRibxcar: img("/images/blog/lipo-o-ribxcar-hd.jpg", 1800, 2700, [0, 0.3235, 1, 0.4221], 249.46 / 158),
-    guiaImplantes: img("/images/blog/guia-implantes-hd.jpg", 1800, 2699, [0, 0.16, 1, 0.4221], 249.46 / 158),
-    checklistViaje: img("/images/blog/checklist-viaje-hd.jpg", 1800, 2700, [0, 0.397, 1, 0.4212], 249.46 / 158),
-    tiposAbdominoplastia: img("/images/blog/tipos-abdominoplastia-hd.jpg", 1800, 2520, [0, 0.2348, 1, 0.4497], 249.46 / 158),
-    // 141:701 / 141:712
-    cicatriz: img("/images/turismo/paciente.jpg", ...PORTRAIT, [0, 0.3496, 1, 0.4212], 249.46 / 158),
-    lipoBrazos: img("/images/abdomen/lipobrazos.png", ...PORTRAIT, [0, 0.1403, 1, 0.4212], 249.46 / 158),
-  },
   estetica: {
     // 141:845 / 141:850 / 141:855 / 141:860 / 141:865 (PROVISIONAL)
     rostro: img("/images/estetica/rostro.jpg", 555, 835, [0, 0.138, 1, 0.7236], 277.66 / 302.1),

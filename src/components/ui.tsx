@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { VALORACION_HREF } from "@/lib/site";
+import { i18n, type Lang } from "@/lib/i18n";
 
 /** Small slate pill button used across the site ("Descubre…", "Agenda…"). */
 export function PillLink({
@@ -23,19 +23,14 @@ export function PillLink({
 }
 
 /** Full-width call to action bar ("Consulta tu plan personalizado"). */
-export function WideCta({
-  href = VALORACION_HREF,
-  children = "Consulta tu plan personalizado",
-}: {
-  href?: string;
-  children?: ReactNode;
-}) {
+export function WideCta({ lang }: { lang: Lang }) {
+  const { t, to } = i18n(lang);
   return (
     <Link
-      href={href}
+      href={to("/valoracion")}
       className="block rounded-[5px] bg-slate px-6 py-4 text-center text-xl font-bold text-white transition-colors hover:bg-navy sm:text-2xl lg:text-[27px]"
     >
-      {children}
+      {t("Consulta tu plan personalizado", "Get your personalized plan")}
     </Link>
   );
 }

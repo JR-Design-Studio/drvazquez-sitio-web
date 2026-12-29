@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { i18n, type Lang } from "@/lib/i18n";
 import type { Review } from "@/lib/reviews";
 
-function Stars() {
+function Stars({ label }: { label: string }) {
   return (
-    <span className="flex gap-0.5 text-[#fbbc04]" aria-label="5 de 5 estrellas">
+    <span className="flex gap-0.5 text-[#fbbc04]" aria-label={label}>
       {Array.from({ length: 5 }, (_, i) => (
         <svg key={i} viewBox="0 0 20 20" className="size-4" aria-hidden>
           <path
@@ -49,12 +50,15 @@ function Arrow({ dir }: { dir: "left" | "right" }) {
 const AUTOPLAY_MS = 5000;
 
 export function ReviewsCarousel({
+  lang,
   reviews,
   moreUrl,
 }: {
+  lang: Lang;
   reviews: Review[];
   moreUrl: string;
 }) {
+  const { t } = i18n(lang);
   const root = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLUListElement>(null);
   const lastMove = useRef(0);
@@ -120,8 +124,8 @@ export function ReviewsCarousel({
       }}
       className="relative"
       role="region"
-      aria-roledescription="carrusel"
-      aria-label="Reseñas de pacientes en Google"
+      aria-roledescription={t("carrusel", "carousel")}
+      aria-label={t("Reseñas de pacientes en Google", "Patient reviews on Google")}
     >
       <ul
         ref={track}
@@ -153,34 +157,37 @@ export function ReviewsCarousel({
               <div className="min-w-0 flex-1">
                 <p className="truncate font-bold text-navy">{r.name}</p>
                 <div className="flex items-center gap-2 text-[13px] text-slate">
-                  <Stars />
-                  <span>{r.date}</span>
+                  <Stars label={t("5 de 5 estrellas", "5 out of 5 stars")} />
+                  <span>{t(r.date, r.en.date)}</span>
                 </div>
               </div>
               <GoogleMark />
             </div>
             <blockquote className="mt-4 font-open text-[15px] leading-relaxed text-navy">
-              {r.text}
+              {t(r.text, r.en.text)}
             </blockquote>
           </li>
         ))}
       </ul>
 
       <div className="flex items-center justify-between gap-4">
+        <div>
+          {lang === "en" && <p className="text-[13px] text-slate">Reviews translated from Spanish</p>}
         <a
           href={moreUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="text-[15px] font-bold text-navy underline-offset-4 hover:underline"
         >
-          Ver todas las reseñas en Google
+          {t("Ver todas las reseñas en Google", "See all reviews on Google")}
         </a>
+        </div>
         <div className="flex gap-2">
           <button
             type="button"
             data-autoplay
             onClick={() => setPlaying((v) => !v)}
-            aria-label={playing ? "Pausar carrusel" : "Reanudar carrusel"}
+            aria-label={playing ? t("Pausar carrusel", "Pause carousel") : t("Reanudar carrusel", "Resume carousel")}
             className="flex size-11 items-center justify-center rounded-full border border-navy/20 text-navy transition hover:bg-navy hover:text-white motion-reduce:hidden"
           >
             <svg viewBox="0 0 24 24" className="size-5" fill="currentColor" aria-hidden>
@@ -191,7 +198,7 @@ export function ReviewsCarousel({
             type="button"
             onClick={() => scroll(-1)}
             disabled={!canPrev}
-            aria-label="Reseña anterior"
+            aria-label={t("Reseña anterior", "Previous review")}
             className="flex size-11 items-center justify-center rounded-full border border-navy/20 text-navy transition hover:bg-navy hover:text-white disabled:pointer-events-none disabled:opacity-30"
           >
             <Arrow dir="left" />
@@ -200,7 +207,7 @@ export function ReviewsCarousel({
             type="button"
             onClick={() => scroll(1)}
             disabled={!canNext}
-            aria-label="Siguiente reseña"
+            aria-label={t("Siguiente reseña", "Next review")}
             className="flex size-11 items-center justify-center rounded-full border border-navy/20 text-navy transition hover:bg-navy hover:text-white disabled:pointer-events-none disabled:opacity-30"
           >
             <Arrow dir="right" />

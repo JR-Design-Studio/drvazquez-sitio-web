@@ -4,9 +4,15 @@
  * confirmed by the office. Replace `dayStatus` / `TIME_SLOTS` with real data
  * when the calendar system is chosen.
  */
-export const SERVICE = { name: "Valoración presencial", price: 5000, fee: 150 };
+/** `en` texts are shown on the English site. */
+export const SERVICE = { name: "Valoración presencial", en: "In-person evaluation", price: 5000, fee: 150 };
 
-export const ZONES = ["Abdomen", "Senos", "Full body", "Rostro y piel"];
+export const ZONES = [
+  { name: "Abdomen", en: "Abdomen" },
+  { name: "Senos", en: "Breast" },
+  { name: "Full body", en: "Full body" },
+  { name: "Rostro y piel", en: "Face and skin" },
+];
 
 export const TIME_SLOTS = [
   "9:00 a.m.",
