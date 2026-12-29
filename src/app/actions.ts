@@ -1,8 +1,10 @@
 "use server";
 
 import { contactEmail } from "@/lib/contact-email";
+import { sendToClinic } from "@/lib/send-email";
 import { i18n } from "@/lib/i18n";
 import { CONTACT_EMAIL } from "@/lib/site";
+import { EMAIL } from "@/lib/validation";
 
 export type ContactState = {
   status: "idle" | "sent" | "error";
@@ -10,8 +12,6 @@ export type ContactState = {
   /** Returned on error so the visitor does not lose what they typed. */
   values?: { nombre: string; correo: string; mensaje: string };
 };
-
-const EMAIL = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/;
 
 /** Sends the contact form to the clinic's inbox through Resend. */
 export async function sendContact(
@@ -51,36 +51,5 @@ export async function sendContact(
     `No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos a ${CONTACT_EMAIL}.`,
     `We could not send your message. Please try again or write to us at ${CONTACT_EMAIL}.`,
   );
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.CONTACT_FROM_EMAIL;
-  if (!apiKey || !from) {
-    console.error("Contact form: RESEND_API_KEY or CONTACT_FROM_EMAIL is not set");
-    return fail(unavailable);
-  }
-
-  try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from,
-        to: [process.env.CONTACT_TO_EMAIL || CONTACT_EMAIL],
-        reply_to: values.correo,
-        ...contactEmail(values),
-      }),
-      signal: AbortSignal.timeout(10_000),
-    });
-    if (!res.ok) {
-      // Resend's error only; never log what the visitor wrote.
-      console.error("Contact form: Resend answered", res.status, await res.text());
-      return fail(unavailable);
-    }
-    return sent;
-  } catch (error) {
-    console.error("Contact form: could not reach Resend", error);
-    return fail(unavailable);
-  }
+  return (await sendToClinic(values.correo, contactEmail(values))) ? sent : fail(unavailable);
 }

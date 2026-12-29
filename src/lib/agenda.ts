@@ -1,9 +1,5 @@
-/*
- * Booking rules. There is no calendar backend yet, so availability follows the
- * published opening hours (Mon–Fri, 9:00–19:00) and every request has to be
- * confirmed by the office. Replace `dayStatus` / `TIME_SLOTS` with real data
- * when the calendar system is chosen.
- */
+/* Booking details shared by the form and the server. Free times come from Cal.com (`cal.ts`). */
+
 /** `en` texts are shown on the English site. */
 export const SERVICE = { name: "Valoración presencial", en: "In-person evaluation", price: 5000, fee: 150 };
 
@@ -14,19 +10,32 @@ export const ZONES = [
   { name: "Rostro y piel", en: "Face and skin" },
 ];
 
-export const TIME_SLOTS = [
-  "9:00 a.m.",
-  "11:00 a.m.",
-  "1:00 p.m.",
-  "3:00 p.m.",
-  "5:00 p.m.",
-  "6:00 p.m.",
-];
+/** Dates and times are always the clinic's, wherever the visitor is. */
+export const TIME_ZONE = "America/Mexico_City";
+export const MAX_MONTHS_AHEAD = 5;
+
+/** Free start times (ISO) by day (YYYY-MM-DD). Days without free times are left out. */
+export type Slots = Record<string, string[]>;
+
+/** Today at the clinic, as YYYY-MM-DD. */
+export const clinicToday = () => new Date().toLocaleDateString("en-CA", { timeZone: TIME_ZONE });
+
+/** "2026-12-29", 1 → "2027-01" */
+export function addMonths(day: string, months: number) {
+  const [year, month] = day.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1 + months, 1)).toISOString().slice(0, 7);
+}
+
+/** Every day of a month (YYYY-MM) as YYYY-MM-DD. */
+export function monthDays(month: string) {
+  const [year, m] = month.split("-").map(Number);
+  const length = new Date(Date.UTC(year, m, 0)).getUTCDate();
+  return Array.from({ length }, (_, i) => `${month}-${String(i + 1).padStart(2, "0")}`);
+}
 
 export type DayStatus = "disponible" | "pocos" | "lleno";
 
-/** Weekends and past days (today included) can't be booked. */
-export function dayStatus(date: Date, today: Date): DayStatus {
-  const weekend = date.getDay() === 0 || date.getDay() === 6;
-  return weekend || date <= today ? "lleno" : "disponible";
+export function dayStatus(free: number): DayStatus {
+  if (free === 0) return "lleno";
+  return free <= 2 ? "pocos" : "disponible";
 }

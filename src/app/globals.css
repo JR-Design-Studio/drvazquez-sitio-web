@@ -9,6 +9,7 @@
   --color-cream: #ece7e4;
   --color-paper: #fcfcfc;
   --color-canvas: #eef0f2;
+  --color-error: #b42318;
 
   --font-serif: var(--font-eb-garamond), "Times New Roman", serif;
   --font-sans: var(--font-raleway), system-ui, sans-serif;
