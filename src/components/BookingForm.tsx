@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore, useTransition, type FormEvent } from "react";
-import { bookWithoutPayment, type BookingResult } from "@/app/booking-actions";
+import dynamic from "next/dynamic";
+import { startPayment } from "@/app/booking-actions";
 import {
   addMonths,
   clinicToday,
@@ -62,8 +63,13 @@ const Arrow = ({ className = "" }: { className?: string }) => (
 );
 const MENU_ARROW = "pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-white";
 
-/** `testMode` books for real but without paying (see booking-mode.ts). */
-export function BookingForm({ lang, testMode }: { lang: Lang; testMode: boolean }) {
+// Stripe is only downloaded by those who get to pay
+const PaymentPanel = dynamic(() => import("./PaymentPanel"), { ssr: false });
+
+type PendingPayment = { clientSecret: string; until: number; when: string; email: string };
+
+/** Without `payments` the request is sent by WhatsApp. */
+export function BookingForm({ lang, payments }: { lang: Lang; payments: boolean }) {
   const { t } = i18n(lang);
   const locale = lang === "en" ? "en-US" : "es-MX";
   const service = t(SERVICE.name, SERVICE.en);
@@ -75,7 +81,8 @@ export function BookingForm({ lang, testMode }: { lang: Lang; testMode: boolean 
   const [country, setCountry] = useState(DEFAULT_COUNTRY);
   const [errors, setErrors] = useState<BookingErrors>({});
   const [confirmUrl, setConfirmUrl] = useState("");
-  const [result, setResult] = useState<BookingResult | null>(null);
+  const [payment, setPayment] = useState<PendingPayment | null>(null);
+  const [notice, setNotice] = useState("");
   const [pending, startTransition] = useTransition();
 
   const month = today && addMonths(today, monthOffset);
@@ -131,16 +138,30 @@ export function BookingForm({ lang, testMode }: { lang: Lang; testMode: boolean 
     const found = bookingErrors(data, slot, lang);
     showErrors(form, found);
     if (Object.keys(found).length > 0) return;
-    if (testMode) {
-      setResult(null);
+    if (payments) {
+      setNotice("");
       startTransition(async () => {
-        const booked = await bookWithoutPayment(lang, slot, data);
-        setResult(booked);
-        if (booked.errors) showErrors(form, booked.errors);
-        if (booked.errors && !booked.errors.horario) return;
-        // The free times changed: read them again
-        setSlot("");
-        setSlotsByMonth({});
+        const started = await startPayment(lang, slot, data).catch(() => null);
+        if (started?.ok) {
+          setPayment({
+            clientSecret: started.clientSecret,
+            until: started.until,
+            when: `${formatDay(day, locale, { weekday: "long", day: "numeric", month: "long" })}, ${formatTime(slot)}`,
+            email: String(data.get("correo")),
+          });
+          return;
+        }
+        if (started?.errors) showErrors(form, started.errors);
+        else
+          setNotice(
+            started?.message ??
+              t("No pudimos conectar. No se hizo ningún cargo; inténtalo de nuevo.", "We could not connect. You were not charged; please try again."),
+          );
+        if (started?.errors?.horario) {
+          // Somebody else took it: read the free times again
+          setSlot("");
+          setSlotsByMonth({});
+        }
       });
       return;
     }
@@ -164,7 +185,27 @@ export function BookingForm({ lang, testMode }: { lang: Lang; testMode: boolean 
 
   return (
     // Any edit invalidates the confirmation link that was already generated.
+    <>
+    {payment && (
+      <PaymentPanel
+        lang={lang}
+        clientSecret={payment.clientSecret}
+        until={payment.until}
+        service={service}
+        when={payment.when}
+        total={money(SERVICE.price + SERVICE.fee)}
+        email={payment.email}
+        onBack={(message) => {
+          setPayment(null);
+          setNotice(message ?? "");
+          setSlotsByMonth({});
+          if (message) setSlot("");
+        }}
+      />
+    )}
+    {/* Hidden while paying, so going back keeps what was written */}
     <form
+      hidden={payment !== null}
       noValidate
       onSubmit={onSubmit}
       onChange={(e) => {
@@ -432,21 +473,12 @@ export function BookingForm({ lang, testMode }: { lang: Lang; testMode: boolean 
           disabled={pending}
           className="rounded-[5px] bg-navy px-8 py-3 text-[15px] font-bold text-cream transition-colors hover:bg-slate disabled:opacity-60 lg:text-[17px]"
         >
-          {pending ? t("Agendando…", "Booking…") : t("Proceder con el pago", "Proceed to payment")}
+          {pending ? t("Un momento…", "One moment…") : t("Proceder con el pago", "Proceed to payment")}
         </button>
       </div>
 
       <div aria-live="polite" className="mt-6">
-        {testMode && !result && (
-          <p className="bg-paper p-4">
-            {t("Modo de prueba: la cita se crea de verdad, pero no se cobra.", "Test mode: the appointment is really created, but nothing is charged.")}
-          </p>
-        )}
-        {result?.message && (
-          <p className={`border bg-paper p-5 font-bold ${result.ok ? "border-navy" : "border-error text-error"}`}>
-            {result.message}
-          </p>
-        )}
+        {notice && <p className="border border-error bg-paper p-5 font-bold text-error">{notice}</p>}
         {confirmUrl && (
           <div className="border border-navy bg-paper p-5">
             <p className="font-bold">{t("Tu cita todavía no está confirmada.", "Your appointment is not confirmed yet.")}</p>
@@ -465,5 +497,6 @@ export function BookingForm({ lang, testMode }: { lang: Lang; testMode: boolean 
         )}
       </div>
     </form>
+    </>
   );
 }

@@ -122,15 +122,16 @@ type Appointment = {
   zona: string;
   /** "martes, 5 de enero de 2027, 11:00 a.m." */
   cuando: string;
-  /** What the clinic still has to know or do */
+  titulo: [string, string];
+  /** Payment and what the clinic has to know or do */
   estado: string;
 };
 
-export const appointmentEmail = ({ nombre, correo, telefono, nacimiento, zona, cuando, estado }: Appointment) =>
+export const appointmentEmail = ({ nombre, correo, telefono, nacimiento, zona, cuando, titulo, estado }: Appointment) =>
   clinicEmail({
-    subject: `Cita web: ${nombre}, ${cuando}`,
-    preview: `${nombre} agendó una valoración presencial.`,
-    title: ["Nueva", "cita"],
+    subject: `${titulo[0] === "Nueva" ? "Cita web" : "Pago sin cita"}: ${nombre}, ${cuando}`,
+    preview: `${nombre}. ${estado}`,
+    title: titulo,
     intro: `Valoración presencial. ${estado}`,
     nombre,
     correo,

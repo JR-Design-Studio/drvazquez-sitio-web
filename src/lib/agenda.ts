@@ -14,6 +14,10 @@ export const ZONES = [
 export const TIME_ZONE = "America/Mexico_City";
 export const MAX_MONTHS_AHEAD = 5;
 
+/** Time to pay. The hold lasts longer, for a payment sent at the last minute. */
+export const PAY_MINUTES = 15;
+export const HOLD_MINUTES = 20;
+
 /** Free start times (ISO) by day (YYYY-MM-DD). Days without free times are left out. */
 export type Slots = Record<string, string[]>;
 

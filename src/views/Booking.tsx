@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { BookingForm } from "@/components/BookingForm";
-import { isTestBooking } from "@/lib/booking-mode";
 import { i18n, type Lang } from "@/lib/i18n";
+import { canPayOnline } from "@/lib/stripe";
 
 export function Booking({ lang }: { lang: Lang }) {
   const { t } = i18n(lang);
@@ -22,7 +22,7 @@ export function Booking({ lang }: { lang: Lang }) {
         <h1 className="mb-10 font-serif text-[40px] leading-none text-navy uppercase lg:mb-16 lg:text-[52px]">
           {t(<>Es momento <br /> de tu <em>glow</em></>, <>It’s time<br />to <em>glow</em></>)}
         </h1>
-        <BookingForm lang={lang} testMode={isTestBooking()} />
+        <BookingForm lang={lang} payments={canPayOnline()} />
       </div>
     </section>
   );
