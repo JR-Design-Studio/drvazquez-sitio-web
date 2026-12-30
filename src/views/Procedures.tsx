@@ -1,8 +1,8 @@
 import Link from "next/link";
+import { PhotoHero } from "@/components/PhotoHero";
 import { WideCta } from "@/components/ui";
 import { CroppedImage } from "@/components/CroppedImage";
 import { IMAGES } from "@/lib/images";
-import { SIZES } from "@/lib/hero-images";
 import { i18n, type I18n, type Lang } from "@/lib/i18n";
 
 const { procedimientos } = IMAGES;
@@ -49,23 +49,14 @@ export function Procedures({ lang }: { lang: Lang }) {
   return (
     <>
       {/* Hero */}
-      <section className="relative flex max-h-[calc(100svh-6rem)] items-center justify-center overflow-hidden">
-        <CroppedImage
-          asset={procedimientos.hero}
-          preload
-          sizes={SIZES.procedures}
-          className="w-full shrink-0"
-        />
-        <div className="absolute inset-0 bg-white/15" />
-        <div className="absolute px-6 text-center text-ink">
-          <h1 className="font-serif text-[clamp(30px,5vw,88px)] leading-none">
-            VV Body Design
-          </h1>
-          <p className="mt-1 pl-[20%] text-[clamp(11px,1.2vw,22px)] font-bold text-navy">
-            {t("Tu mejor versión, creado con precisión", "Your best self, created with precision")}
-          </p>
-        </div>
-      </section>
+      <PhotoHero src="/images/procedimientos/hero.png" tint="bg-white/50 sm:bg-white/15" position="50% 5%">
+        <h1 className="font-serif text-[clamp(40px,5vw,88px)] leading-none text-ink">
+          VV Body Design
+        </h1>
+        <p className="mt-1 text-[clamp(14px,1.2vw,22px)] font-bold text-navy sm:pl-[20%]">
+          {t("Tu mejor versión, creada con precisión", "Your best self, created with precision")}
+        </p>
+      </PhotoHero>
 
       <div className="section-x py-12">
       <p className="mx-auto max-w-[62rem] text-center text-[17px] leading-snug text-navy lg:text-xl">

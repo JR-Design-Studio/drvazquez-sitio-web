@@ -45,8 +45,6 @@ export const IMAGES = {
     hospital: img("/images/sobre/hospital-country-2000.png", 941, 1672, [0, 0.338, 1, 0.4436], 324.7 / 255.9),
   },
   procedimientos: {
-    // 118:837 (object-contain fill, converted to image fractions)
-    hero: img("/images/procedimientos/hero.png", 4096, 2731, [0.0191, 0.0272, 0.9802, 0.446], 829.7 / 251.8),
     // 118:850 / 118:899 / 118:905
     abdomen: img("/images/procedimientos/abdomen.png", ...PORTRAIT, [0.0871, 0, 0.7846, 0.7661], 243.1 / 296.7),
     senos: img("/images/inicio/categoria-senos.png", ...PORTRAIT, [0, 0.0423, 1, 0.9154], 243.1 / 296.7),

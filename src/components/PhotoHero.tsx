@@ -7,10 +7,13 @@ import { SIZES } from "@/lib/hero-images";
 export function PhotoHero({
   src,
   tint = "",
+  position,
   children,
 }: {
   src: string;
   tint?: string;
+  /** Part of the photo to keep in view, as in CSS `object-position`. */
+  position?: string;
   children: ReactNode;
 }) {
   return (
@@ -23,6 +26,7 @@ export function PhotoHero({
         placeholder={SKELETON}
         sizes={SIZES.photoHero}
         className="object-cover"
+        style={{ objectPosition: position }}
       />
       <div className={`absolute inset-0 ${tint}`} />
       <div className="relative px-6 text-center">{children}</div>
