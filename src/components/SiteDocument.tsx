@@ -42,7 +42,8 @@ export function SiteDocument({ lang, children }: { lang: Lang; children: ReactNo
         {/* Full-width site; content margins come from the `section-x` utility */}
         <div className="overflow-x-clip">
           <Header lang={lang} />
-          <main>{children}</main>
+          {/* Starts 2px under the header: phones may round its edge and show a white line */}
+          <main className="-mt-0.5">{children}</main>
           <Footer lang={lang} />
         </div>
       </body>
