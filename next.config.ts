@@ -30,6 +30,14 @@ const nextConfig: NextConfig = {
     { source: "/es/:path+", destination: "/:path+", permanent: false },
     ...translated.map((p) => ({ source: p.enFolder, destination: p.en, permanent: false })),
   ],
+  // Only the real domain may appear in search engines, not Vercel's test addresses
+  headers: async () => [
+    {
+      source: "/:path*",
+      missing: [{ type: "host", value: "(www\\.)?drvazquezplasticsurgery\\.com" }],
+      headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+    },
+  ],
   images: {
     // Blog photos
     remotePatterns: [
