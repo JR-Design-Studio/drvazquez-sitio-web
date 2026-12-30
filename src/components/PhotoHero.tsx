@@ -1,5 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { blurOf, placeholderProps } from "@/lib/blur";
+import { SIZES } from "@/lib/hero-images";
 
 /** Full-width photo banner with centered content over an optional tint. */
 export function PhotoHero({
@@ -18,7 +20,8 @@ export function PhotoHero({
         alt=""
         fill
         preload
-        sizes="(max-width: 639px) 250vw, 100vw"
+        {...placeholderProps(blurOf(src))}
+        sizes={SIZES.photoHero}
         className="object-cover"
       />
       <div className={`absolute inset-0 ${tint}`} />

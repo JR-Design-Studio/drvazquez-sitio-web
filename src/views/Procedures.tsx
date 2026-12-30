@@ -2,6 +2,7 @@ import Link from "next/link";
 import { WideCta } from "@/components/ui";
 import { CroppedImage } from "@/components/CroppedImage";
 import { IMAGES } from "@/lib/images";
+import { SIZES } from "@/lib/hero-images";
 import { i18n, type I18n, type Lang } from "@/lib/i18n";
 
 const { procedimientos } = IMAGES;
@@ -52,7 +53,7 @@ export function Procedures({ lang }: { lang: Lang }) {
         <CroppedImage
           asset={procedimientos.hero}
           preload
-          sizes="(min-width: 1320px) 1240px, 100vw"
+          sizes={SIZES.procedures}
           className="w-full shrink-0"
         />
         <div className="absolute inset-0 bg-white/15" />

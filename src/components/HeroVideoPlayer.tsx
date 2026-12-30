@@ -7,7 +7,7 @@ let handover: { name: string; video: HTMLVideoElement } | null = null;
 
 const markup = (name: string) => {
   const base = `/videos/${name}`;
-  return `<video class="absolute inset-0 size-full object-cover" poster="${base}-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+  return `<video class="absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-500" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
 <source src="${base}-720.mp4" type="video/mp4" media="(max-width: 767px)">
 <source src="${base}-1440.mp4" type='video/mp4; codecs="hvc1.1.6.L150.B0"' media="(min-width: 1921px), (min-width: 1024px) and (min-resolution: 1.5dppx)">
 <source src="${base}-1080.mp4" type="video/mp4">
@@ -19,7 +19,7 @@ const markup = (name: string) => {
  * to the new page, so it keeps playing instead of starting over. React does
  * not manage the element (it is plain HTML), which is what allows moving it.
  */
-export function HeroVideoPlayer({ name }: { name: string }) {
+export function HeroVideoPlayer({ name, blur }: { name: string; blur?: string }) {
   const box = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -31,9 +31,16 @@ export function HeroVideoPlayer({ name }: { name: string }) {
     }
     handover = null;
     // Browsers pause a video that moves; autoplay may also be blocked
-    el.querySelector("video")?.play().catch(() => {});
+    const player = el.querySelector("video");
+    player?.play().catch(() => {});
+    // Until it really moves, the poster behind it is what is seen
+    const reveal = () => {
+      if (player!.currentTime > 0) player!.style.opacity = "1";
+    };
+    player?.addEventListener("timeupdate", reveal);
 
     return () => {
+      player?.removeEventListener("timeupdate", reveal);
       const video = el.querySelector("video");
       if (!video) return;
       const mine = { name, video };
@@ -46,5 +53,15 @@ export function HeroVideoPlayer({ name }: { name: string }) {
     };
   }, [name]);
 
-  return <div ref={box} dangerouslySetInnerHTML={{ __html: markup(name) }} />;
+  // The poster is the background and the video fades in over it: with the
+  // video's own `poster` there is a flash between the photo and its first frame.
+  const poster = `url(/videos/${name}-poster.jpg)`;
+  return (
+    <div
+      ref={box}
+      className="absolute inset-0 bg-cover bg-center"
+      style={{ backgroundImage: blur ? `${poster}, url(${blur})` : poster }}
+      dangerouslySetInnerHTML={{ __html: markup(name) }}
+    />
+  );
 }

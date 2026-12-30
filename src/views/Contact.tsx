@@ -3,6 +3,8 @@ import { ContactForm } from "@/components/ContactForm";
 import { SocialLinks } from "@/components/SocialLinks";
 import { FAQ } from "@/lib/faq";
 import { CONTACT_EMAIL, CONTACT_PHONE } from "@/lib/site";
+import { blurOf, placeholderProps } from "@/lib/blur";
+import { SIZES } from "@/lib/hero-images";
 import { i18n, type Lang } from "@/lib/i18n";
 
 export function Contact({ lang }: { lang: Lang }) {
@@ -16,8 +18,10 @@ export function Contact({ lang }: { lang: Lang }) {
           alt=""
           fill
           preload
-          sizes="(min-width: 768px) 100vw, 250vw"
-          className="object-cover object-[50%_20%] opacity-80"
+          {...placeholderProps(blurOf("/images/procedimientos/hero.png"))}
+          style={{ objectPosition: "50% 20%" }}
+          sizes={SIZES.contact}
+          className="object-cover opacity-80"
         />
         <div className="absolute inset-0 bg-white/40 md:bg-white/25" />
         <div className="section-x relative grid gap-10 py-12 md:grid-cols-2 md:items-center lg:gap-16 lg:py-20">

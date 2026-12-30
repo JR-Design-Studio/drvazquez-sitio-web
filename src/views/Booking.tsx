@@ -1,5 +1,7 @@
 import Image from "next/image";
 import { BookingForm } from "@/components/BookingForm";
+import { blurOf, placeholderProps } from "@/lib/blur";
+import { SIZES } from "@/lib/hero-images";
 import { i18n, type Lang } from "@/lib/i18n";
 import { canPayOnline } from "@/lib/stripe";
 
@@ -13,8 +15,10 @@ export function Booking({ lang }: { lang: Lang }) {
           alt=""
           fill
           preload
-          sizes="78vw"
-          className="object-cover object-[50%_25%]"
+          {...placeholderProps(blurOf("/images/agenda/fondo.jpg"))}
+          style={{ objectPosition: "50% 25%" }}
+          sizes={SIZES.booking}
+          className="object-cover"
         />
         <div className="absolute inset-y-0 -left-1 right-0 bg-gradient-to-r from-paper from-2% via-paper/60 to-transparent" />
       </div>

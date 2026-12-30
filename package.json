@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "blur": "node scripts/blur.mjs"
   },
   "dependencies": {
     "@portabletext/react": "^8.0.3",

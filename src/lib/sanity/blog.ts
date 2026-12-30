@@ -7,6 +7,8 @@ export type SanityImage = {
   asset: { _ref: string };
   crop?: { left: number; right: number; top: number; bottom: number };
   hotspot?: { x: number; y: number; width: number; height: number };
+  /** Tiny blurred copy that Sanity makes of every photo */
+  lqip?: string | null;
 };
 
 export type Category = { id: string; name: string };
@@ -54,7 +56,7 @@ const summary = (lang: Lang) => `
   "title": ${lang}.title,
   "subtitle": coalesce(${lang}.subtitle, ""),
   "slug": ${lang}.slug.current,
-  image,
+  "image": image{..., "lqip": asset->metadata.lqip},
   "categories": coalesce(categories[]->{"id": _id, "name": ${lang}}, []),
   "featured": featured == true,
   "excerpt": coalesce(pt::text(${lang}.body[0...1]), ""),
@@ -88,7 +90,7 @@ export async function getArticle(lang: Lang, slug: string) {
   cacheTag("blog");
   return query<Article | null>(
     `*[_type == "article" && defined(image.asset) && ${inLanguage(lang)} && ${lang}.slug.current == $slug][0]
-      {${summary(lang)}, "body": ${lang}.body}`,
+      {${summary(lang)}, "body": ${lang}.body[]{..., _type == "image" => {"lqip": asset->metadata.lqip}}}`,
     { slug },
   );
 }

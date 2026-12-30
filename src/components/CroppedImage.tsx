@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import { blurOf, placeholderProps } from "@/lib/blur";
 
 /** Crop rectangle in source-image fractions: [x, y, width, height]. */
 export type Crop = readonly [number, number, number, number];
@@ -13,6 +14,15 @@ export type CroppedAsset = {
   /** Width / height of the visible frame in Figma. */
   aspect: number;
 };
+
+/** `sizes` for the whole image, which is 1/w times wider than its frame. */
+export const croppedSizes = ({ crop: [, , w] }: CroppedAsset, sizes: string) =>
+  sizes
+    .split(",")
+    .map((part) =>
+      part.replace(/(\d+(?:\.\d+)?)(vw|px)\s*$/, (_, n, unit) => `${Math.ceil(Number(n) / w)}${unit}`),
+    )
+    .join(",");
 
 /**
  * Renders exactly the region of an image that is visible in the Figma design.
@@ -38,15 +48,6 @@ export function CroppedImage({
   style?: CSSProperties;
 }) {
   const [x, y, w, h] = asset.crop;
-  // The rendered image is 1/w times wider than its frame.
-  const scaledSizes = sizes
-    .split(",")
-    .map((part) =>
-      part.replace(/(\d+(?:\.\d+)?)(vw|px)\s*$/, (_, n, unit) =>
-        `${Math.ceil(Number(n) / w)}${unit}`,
-      ),
-    )
-    .join(",");
 
   return (
     <div
@@ -58,8 +59,9 @@ export function CroppedImage({
         alt={alt}
         width={asset.width}
         height={asset.height}
-        sizes={scaledSizes}
+        sizes={croppedSizes(asset, sizes)}
         preload={preload}
+        {...placeholderProps(blurOf(asset.src))}
         className={`absolute max-w-none ${imgClassName}`}
         style={{
           left: `${(-x / w) * 100}%`,

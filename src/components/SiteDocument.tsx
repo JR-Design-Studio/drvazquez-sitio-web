@@ -8,6 +8,8 @@ import type { ReactNode } from "react";
 import type { Lang } from "@/lib/i18n";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { ImageWarmup } from "./ImageWarmup";
+import { heroImages } from "@/lib/hero-images";
 import "@/app/globals.css";
 
 const ebGaramond = EB_Garamond({
@@ -46,6 +48,7 @@ export function SiteDocument({ lang, children }: { lang: Lang; children: ReactNo
           <main className="-mt-0.5">{children}</main>
           <Footer lang={lang} />
         </div>
+        <ImageWarmup images={heroImages()} />
       </body>
     </html>
   );

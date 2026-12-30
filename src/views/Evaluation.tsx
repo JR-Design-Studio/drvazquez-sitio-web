@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CroppedImage } from "@/components/CroppedImage";
 import { IMAGES } from "@/lib/images";
 import { whatsappUrl } from "@/lib/site";
+import { SIZES } from "@/lib/hero-images";
 import { i18n, type Lang } from "@/lib/i18n";
 
 /*
@@ -44,7 +45,7 @@ export function Evaluation({ lang }: { lang: Lang }) {
           <CroppedImage
             asset={IMAGES.valoracion.modelo}
             preload
-            sizes="(min-width: 768px) 700px, 90vw"
+            sizes={SIZES.evaluation}
             className="w-full max-w-[26rem] md:h-full md:w-auto md:max-w-none"
           />
         </div>

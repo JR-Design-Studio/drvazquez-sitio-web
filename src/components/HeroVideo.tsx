@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { preload } from "react-dom";
+import { blurOf } from "@/lib/blur";
 import { HeroVideoPlayer } from "./HeroVideoPlayer";
 
 /**
@@ -6,6 +8,8 @@ import { HeroVideoPlayer } from "./HeroVideoPlayer";
  * Expects `/videos/<name>-720.mp4`, `-1080.mp4`, `-1440.mp4` (HEVC) and
  * `-poster.jpg`: phones get 720p, large or retina screens 1440p when the
  * browser can play HEVC, and everything else 1080p.
+ * The 720p files stop before the white ending with the logo, so phones loop
+ * without a white flash; the others keep it.
  */
 export function HeroVideo({
   name,
@@ -16,9 +20,10 @@ export function HeroVideo({
   className?: string;
   children?: ReactNode;
 }) {
+  preload(`/videos/${name}-poster.jpg`, { as: "image", fetchPriority: "high" });
   return (
     <section className={`relative overflow-hidden ${className}`}>
-      <HeroVideoPlayer name={name} />
+      <HeroVideoPlayer name={name} blur={blurOf(`/videos/${name}-poster.jpg`)} />
       {children}
     </section>
   );
