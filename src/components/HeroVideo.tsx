@@ -8,7 +8,8 @@ import { HeroVideoPlayer } from "./HeroVideoPlayer";
  * `-poster.jpg`: phones get 720p, large or retina screens 1440p when the
  * browser can play HEVC, and everything else 1080p.
  * The 720p files stop before the white ending with the logo, so phones loop
- * without a white flash; the others keep it.
+ * without a white flash; the others keep it. `hero-inicio` has no such ending:
+ * its fade from and to black is cut in every size.
  */
 export function HeroVideo({
   name,

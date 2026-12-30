@@ -42,7 +42,7 @@ export const IMAGES = {
     // 118:707
     vvBodyDesign: img("/images/sobre/vv-body-design.png", 2926, 4096, [0.1373, 0.0197, 0.7252, 0.7849], 249.3 / 377.6),
     // 118:723
-    hospital: img("/images/sobre/hospital.png", 253, 450, [0, 0.2779, 1, 0.4442], 324.7 / 255.9),
+    hospital: img("/images/sobre/hospital-country-2000.png", 941, 1672, [0, 0.338, 1, 0.4436], 324.7 / 255.9),
   },
   procedimientos: {
     // 118:837 (object-contain fill, converted to image fractions)

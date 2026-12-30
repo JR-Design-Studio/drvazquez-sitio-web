@@ -29,7 +29,7 @@ export function Home({ lang }: { lang: Lang }) {
         name="hero-inicio"
         className="flex w-full min-h-[460px] items-center lg:aspect-[829/313] lg:max-h-[calc(100svh-6rem)] lg:min-h-0"
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-white/70 via-white/25 to-transparent md:from-white/40 md:via-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-white/75 via-white/60 to-white/35 md:from-white/40 md:via-transparent md:to-transparent" />
         <div className="section-x relative py-14 text-navy">
           <p className="text-[15px] font-bold lg:text-base">
             {t("Cirugía plástica de contorno corporal:", "Body contouring plastic surgery:")}
