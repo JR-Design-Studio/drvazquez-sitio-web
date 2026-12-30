@@ -68,7 +68,7 @@ function Payment({ lang, clientSecret, until, service, when, total, email, onBac
 
   useEffect(() => {
     title.current?.focus({ preventScroll: true });
-    title.current?.scrollIntoView({ block: "center" });
+    title.current?.scrollIntoView({ block: "center", behavior: "smooth" });
   }, []);
 
   const confirm = async () => {

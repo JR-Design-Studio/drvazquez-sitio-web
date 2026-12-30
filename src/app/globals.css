@@ -35,7 +35,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   /* Height of the sticky header, so it never covers the target of a link */
   scroll-padding-top: 72px;
   @variant lg {

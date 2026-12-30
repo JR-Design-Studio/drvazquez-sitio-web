@@ -36,7 +36,6 @@ export function SiteDocument({ lang, children }: { lang: Lang; children: ReactNo
   return (
     <html
       lang={lang}
-      data-scroll-behavior="smooth"
       className={`${ebGaramond.variable} ${raleway.variable} ${openSans.variable} ${leagueSpartan.variable} antialiased`}
     >
       <body>

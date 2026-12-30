@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ClockIcon } from "@/components/ClockIcon";
 import { CroppedImage, type CroppedAsset } from "@/components/CroppedImage";
+import { JumpLink } from "@/components/JumpLink";
 import { PhotoHero } from "@/components/PhotoHero";
 import { PillLink } from "@/components/ui";
 import { IMAGES } from "@/lib/images";
@@ -120,9 +121,9 @@ export function Aesthetics({ lang }: { lang: Lang }) {
           <ol className="space-y-4 font-serif text-[28px] leading-tight text-navy lg:space-y-6 lg:text-[36px]">
             {treatments(text).map((item, i) => (
               <li key={item.id}>
-                <a href={`#${item.id}`} className="hover:opacity-70">
+                <JumpLink id={item.id} className="hover:opacity-70">
                   {number(i)}. {item.name}
-                </a>
+                </JumpLink>
               </li>
             ))}
           </ol>

@@ -36,7 +36,7 @@ export function BlogGrid({
   const goTo = (n: number) => {
     setPage(n);
     list.current?.focus({ preventScroll: true });
-    list.current?.scrollIntoView();
+    list.current?.scrollIntoView({ behavior: "smooth" });
   };
   const arrow = "size-10 text-2xl leading-none enabled:hover:bg-navy/10 disabled:opacity-30";
 

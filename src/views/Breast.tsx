@@ -3,6 +3,7 @@ import { HeroVideo } from "@/components/HeroVideo";
 import { BeforeAfter } from "@/components/BeforeAfter";
 import { Dots, PillLink } from "@/components/ui";
 import { CroppedImage, type CroppedAsset } from "@/components/CroppedImage";
+import { JumpLink } from "@/components/JumpLink";
 import { IMAGES } from "@/lib/images";
 import { i18n, type I18n, type Lang } from "@/lib/i18n";
 
@@ -52,8 +53,8 @@ export function Breast({ lang }: { lang: Lang }) {
         <ul className="grid gap-4 sm:grid-cols-[399fr_371fr] lg:gap-6">
           {procedures(text).map((p) => (
             <li key={p.id}>
-              <a
-                href={`#${p.id}`}
+              <JumpLink
+                id={p.id}
                 className="group @container relative flex items-center justify-center overflow-hidden rounded-[5px] shadow-card"
               >
                 <CroppedImage
@@ -65,7 +66,7 @@ export function Breast({ lang }: { lang: Lang }) {
                 <span className="absolute px-2 text-center font-serif text-[11cqw] leading-none whitespace-nowrap text-cream italic drop-shadow-[0_1px_4px_rgb(0_0_0/0.3)]">
                   {p.tab}
                 </span>
-              </a>
+              </JumpLink>
             </li>
           ))}
         </ul>
