@@ -42,6 +42,9 @@ export function fieldText(formData: FormData, name: string) {
   return typeof value === "string" ? value.trim().replace(/\s+/g, " ") : "";
 }
 
+/** Latest date of birth (YYYY-MM-DD) of someone who is already 18 on that day. */
+export const adultCutoff = (today: string) => `${Number(today.slice(0, 4)) - 18}${today.slice(4)}`;
+
 /** What has to be corrected, by field. Used by the form and again by the server. */
 export function bookingErrors(formData: FormData, start: string, lang: Lang): BookingErrors {
   const { t } = i18n(lang);
@@ -60,6 +63,8 @@ export function bookingErrors(formData: FormData, start: string, lang: Lang): Bo
   if (!birth) errors.nacimiento = t("Escribe tu fecha de nacimiento completa.", "Enter your full date of birth.");
   else if (!/^\d{4}-\d{2}-\d{2}$/.test(birth) || Number.isNaN(Date.parse(birth)) || birth < "1900" || birth >= clinicToday())
     errors.nacimiento = t("Revisa tu fecha de nacimiento.", "Check your date of birth.");
+  else if (birth > adultCutoff(clinicToday()))
+    errors.nacimiento = t("Debes tener 18 años cumplidos para agendar.", "You must be 18 or older to book.");
 
   if (!text("telefono")) errors.telefono = t("Escribe tu número de contacto.", "Enter your contact number.");
   else if (!phoneNumber(fieldText(formData, "lada"), text("telefono")))
