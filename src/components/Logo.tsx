@@ -8,7 +8,7 @@ export function Logo({ className = "" }: { className?: string }) {
   return (
     <Image
       src="/images/brand/logo-white.png"
-      alt="Victor Vázquez — cirujano plástico"
+      alt="Victor Vazquez — cirujano plástico"
       width={650}
       height={284}
       preload

@@ -84,7 +84,7 @@ export function About({ lang }: { lang: Lang }) {
               {t("¿Qué es VV Body Design?", "What is VV Body Design?")}
             </h2>
             <p className="mt-3 max-w-[34rem] text-[15px] md:max-w-[min(34rem,62%)] leading-snug lg:text-base">
-              {t("VV Body Design es el conjunto de procedimientos, técnicas y tecnologías que selecciona el Dr Victor Vázquez para cada una de sus pacientes, tomando en cuenta sus antecedentes, anatomía única y objetivos. Todo desde una perspectiva de naturalidad, armonía y seguridad.", "VV Body Design is the set of procedures, techniques and technologies that Dr. Victor Vázquez selects for each of his patients, taking into account their medical history, unique anatomy and goals. All from a perspective of naturalness, harmony and safety.")}
+              {t("VV Body Design es el conjunto de procedimientos, técnicas y tecnologías que selecciona el Dr Victor Vazquez para cada una de sus pacientes, tomando en cuenta sus antecedentes, anatomía única y objetivos. Todo desde una perspectiva de naturalidad, armonía y seguridad.", "VV Body Design is the set of procedures, techniques and technologies that Dr. Victor Vazquez selects for each of his patients, taking into account their medical history, unique anatomy and goals. All from a perspective of naturalness, harmony and safety.")}
             </p>
             <PillLink href={to("/procedimientos")} className="mt-5">
               {t("Descubre el procedimiento ideal para tí", "Discover the ideal procedure for you")}
@@ -105,7 +105,7 @@ export function About({ lang }: { lang: Lang }) {
 
         <div className="section-x py-12 lg:py-16">
           <h2 className="font-serif text-[36px] leading-tight lg:text-[38px]">
-            {t("Las 4Vs del Dr. Vázquez", "Dr. Vázquez’s 4 Vs")}
+            {t("Las 4Vs del Dr. Vazquez", "Dr. Vazquez’s 4 Vs")}
           </h2>
           <dl className="mt-6 space-y-6 text-navy sm:pl-10 md:max-w-[62%] lg:pl-14">
             {fourVs(text).map((v, i) => (

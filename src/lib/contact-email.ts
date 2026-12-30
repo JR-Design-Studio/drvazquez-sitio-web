@@ -62,7 +62,7 @@ u + .body .gmail-difference { background: #000; mix-blend-mode: difference; }
 <tr><td align="center" style="padding:32px 12px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background-color:#fcfcfc;" bgcolor="#fcfcfc">
 <tr><td align="center" bgcolor="${NAVY}" style="${NAVY_FILL}padding:28px 24px;">
-<img src="cid:logo" width="180" height="79" alt="Víctor Vázquez, cirujano plástico" style="display:block;border:0;color:${CREAM};font-family:${SERIF};font-size:22px;">
+<img src="cid:logo" width="180" height="79" alt="Víctor Vazquez, cirujano plástico" style="display:block;border:0;color:${CREAM};font-family:${SERIF};font-size:22px;">
 </td></tr>
 <tr><td style="padding:40px 32px 8px;">
 <h1 style="margin:0;font-family:${SERIF};font-size:36px;line-height:40px;font-weight:normal;color:${NAVY};">${title[0]} <em>${title[1]}</em></h1>
@@ -83,7 +83,7 @@ ${details.map(([key, value]) => `<p style="${label}">${escape(key)}</p>\n<p styl
 </table>
 </td></tr>
 <tr><td align="center" bgcolor="${NAVY}" style="${NAVY_FILL}padding:18px 24px;font-family:${SANS};font-size:12px;line-height:18px;color:#ffffff;">
-<div class="gmail-screen"><div class="gmail-difference">Dr. Víctor Manuel Vázquez Brambila &nbsp;|&nbsp; CMCPER 2479</div></div>
+<div class="gmail-screen"><div class="gmail-difference">Dr. Víctor Manuel Vazquez Brambila &nbsp;|&nbsp; CMCPER 2479</div></div>
 </td></tr>
 </table>
 </td></tr>
@@ -110,7 +110,7 @@ export const contactEmail = ({ nombre, correo, mensaje }: Message) =>
     intro: "Recibido desde el formulario de contacto del sitio web.",
     nombre,
     correo,
-    replySubject: "Dr. Víctor Vázquez | Respuesta a tu mensaje",
+    replySubject: "Dr. Víctor Vazquez | Respuesta a tu mensaje",
     box: ["Mensaje", mensaje],
   });
 
@@ -135,7 +135,7 @@ export const appointmentEmail = ({ nombre, correo, telefono, nacimiento, zona, c
     intro: `Valoración presencial. ${estado}`,
     nombre,
     correo,
-    replySubject: "Dr. Víctor Vázquez | Tu valoración presencial",
+    replySubject: "Dr. Víctor Vazquez | Tu valoración presencial",
     details: [
       ["Teléfono", telefono],
       ["Fecha de nacimiento", nacimiento],

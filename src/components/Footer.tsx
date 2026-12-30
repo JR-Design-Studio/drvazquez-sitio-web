@@ -64,7 +64,7 @@ export function Footer({ lang }: { lang: Lang }) {
         <Link href="#" className="hover:underline">
           {t("Aviso legal", "Legal notice")}
         </Link>{" "}
-        | COFEPRIS | © 2026 Dr. Víctor Manuel Vázquez Brambila.{" "}
+        | COFEPRIS | © 2026 Dr. Víctor Manuel Vazquez Brambila.{" "}
         {t("Todos los derechos reservados.", "All rights reserved.")}
       </p>
     </footer>

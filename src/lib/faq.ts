@@ -4,7 +4,7 @@ const es = [
     items: [
       {
         q: "¿Dónde opera?",
-        a: "El Dr. Víctor Manuel Vázquez Brambila realiza procedimientos de cirugía plástica y estética en Guadalajara, Jalisco y Tijuana, Baja California. Ambas sedes cuentan con quirófanos certificados e instalaciones hospitalarias de primer nivel para garantizar la máxima seguridad del paciente.",
+        a: "El Dr. Víctor Manuel Vazquez Brambila realiza procedimientos de cirugía plástica y estética en Guadalajara, Jalisco y Tijuana, Baja California. Ambas sedes cuentan con quirófanos certificados e instalaciones hospitalarias de primer nivel para garantizar la máxima seguridad del paciente.",
       },
       {
         q: "¿Dónde es el consultorio del doctor?",
@@ -21,15 +21,15 @@ const es = [
     items: [
       {
         q: "¿Cómo sé que soy candidata a un procedimiento estético?",
-        a: "Para saber si eres candidata, realizamos una valoración médica personalizada (ya sea presencial u online). Durante este proceso analizamos tu historial clínico, tus características anatómicas y tus objetivos. Con esta información, el Dr. Víctor Vázquez determina si eres apta para la cirugía y define el plan quirúrgico más seguro y adecuado para lograr resultados naturales y armónicos.",
+        a: "Para saber si eres candidata, realizamos una valoración médica personalizada (ya sea presencial u online). Durante este proceso analizamos tu historial clínico, tus características anatómicas y tus objetivos. Con esta información, el Dr. Víctor Vazquez determina si eres apta para la cirugía y define el plan quirúrgico más seguro y adecuado para lograr resultados naturales y armónicos.",
       },
       {
         q: "¿Cómo funciona la valoración online?",
-        a: "La valoración quirúrgica en línea es un proceso ágil, diseñado especialmente para pacientes foráneos o internacionales. No necesitas agendar una cita previa: solo debes completar nuestro cuestionario médico y enviar una serie de fotografías siguiendo nuestras indicaciones. Una vez recibida la información completa, el Dr. Victor Vázquez evalúa tu caso personalmente y, en un plazo de 24 a 48 horas, recibirás tu diagnóstico preliminar junto con una cotización detallada.",
+        a: "La valoración quirúrgica en línea es un proceso ágil, diseñado especialmente para pacientes foráneos o internacionales. No necesitas agendar una cita previa: solo debes completar nuestro cuestionario médico y enviar una serie de fotografías siguiendo nuestras indicaciones. Una vez recibida la información completa, el Dr. Victor Vazquez evalúa tu caso personalmente y, en un plazo de 24 a 48 horas, recibirás tu diagnóstico preliminar junto con una cotización detallada.",
       },
       {
         q: "¿Qué ocurre en la valoración presencial?",
-        a: "En la consulta presencial en nuestro consultorio, el Dr. Victor Vázquez realiza una evaluación física integral, resuelve todas tus dudas a detalle y escucha tus expectativas. Además, te explica las técnicas quirúrgicas recomendadas, los tiempos de recuperación y los cuidados pre y postoperatorios, entregándote al finalizar un plan quirúrgico personalizado y su presupuesto exacto.",
+        a: "En la consulta presencial en nuestro consultorio, el Dr. Victor Vazquez realiza una evaluación física integral, resuelve todas tus dudas a detalle y escucha tus expectativas. Además, te explica las técnicas quirúrgicas recomendadas, los tiempos de recuperación y los cuidados pre y postoperatorios, entregándote al finalizar un plan quirúrgico personalizado y su presupuesto exacto.",
       },
     ],
   },
@@ -38,7 +38,7 @@ const es = [
     items: [
       {
         q: "¿Por qué necesito una valoración para saber el precio de un procedimiento?",
-        a: "Cada cuerpo es único. El Dr. Victor Vázquez diseña un plan quirúrgico personalizado basado en tu anatomía, las técnicas necesarias, el tiempo de quirófano y tus objetivos estéticos. Al no utilizar precios genéricos, garantizamos un presupuesto transparente y ajustado exactamente a lo que tu caso requiere.",
+        a: "Cada cuerpo es único. El Dr. Victor Vazquez diseña un plan quirúrgico personalizado basado en tu anatomía, las técnicas necesarias, el tiempo de quirófano y tus objetivos estéticos. Al no utilizar precios genéricos, garantizamos un presupuesto transparente y ajustado exactamente a lo que tu caso requiere.",
       },
       {
         q: "¿Cuentan con planes de financiamiento?",
@@ -62,7 +62,7 @@ const en: typeof es = [
     items: [
       {
         q: "Where does the doctor operate?",
-        a: "Dr. Víctor Manuel Vázquez Brambila performs plastic and aesthetic surgery in Guadalajara, Jalisco, and Tijuana, Baja California. Both locations have certified operating rooms and first-class hospital facilities to ensure maximum patient safety."
+        a: "Dr. Víctor Manuel Vazquez Brambila performs plastic and aesthetic surgery in Guadalajara, Jalisco, and Tijuana, Baja California. Both locations have certified operating rooms and first-class hospital facilities to ensure maximum patient safety."
       },
       {
         q: "Where is the doctor’s office?",
@@ -79,15 +79,15 @@ const en: typeof es = [
     items: [
       {
         q: "How do I know if I am a candidate for an aesthetic procedure?",
-        a: "To find out if you are a candidate, we carry out a personalized medical evaluation (in person or online). During this process we review your medical history, your anatomical characteristics and your goals. With this information, Dr. Víctor Vázquez determines whether you are suitable for surgery and defines the safest, most appropriate surgical plan to achieve natural, harmonious results."
+        a: "To find out if you are a candidate, we carry out a personalized medical evaluation (in person or online). During this process we review your medical history, your anatomical characteristics and your goals. With this information, Dr. Víctor Vazquez determines whether you are suitable for surgery and defines the safest, most appropriate surgical plan to achieve natural, harmonious results."
       },
       {
         q: "How does the online evaluation work?",
-        a: "The online surgical evaluation is a quick process designed especially for out-of-town or international patients. You do not need to book an appointment: just complete our medical questionnaire and send a series of photographs following our instructions. Once we have all the information, Dr. Victor Vázquez personally evaluates your case and, within 24 to 48 hours, you will receive your preliminary diagnosis together with a detailed quote."
+        a: "The online surgical evaluation is a quick process designed especially for out-of-town or international patients. You do not need to book an appointment: just complete our medical questionnaire and send a series of photographs following our instructions. Once we have all the information, Dr. Victor Vazquez personally evaluates your case and, within 24 to 48 hours, you will receive your preliminary diagnosis together with a detailed quote."
       },
       {
         q: "What happens during the in-person evaluation?",
-        a: "During the in-person consultation at our office, Dr. Victor Vázquez performs a comprehensive physical evaluation, answers all your questions in detail and listens to your expectations. He also explains the recommended surgical techniques, recovery times and pre- and postoperative care, and at the end gives you a personalized surgical plan and its exact quote."
+        a: "During the in-person consultation at our office, Dr. Victor Vazquez performs a comprehensive physical evaluation, answers all your questions in detail and listens to your expectations. He also explains the recommended surgical techniques, recovery times and pre- and postoperative care, and at the end gives you a personalized surgical plan and its exact quote."
       }
     ]
   },
@@ -96,7 +96,7 @@ const en: typeof es = [
     items: [
       {
         q: "Why do I need an evaluation to know the price of a procedure?",
-        a: "Every body is unique. Dr. Victor Vázquez designs a personalized surgical plan based on your anatomy, the techniques required, the operating room time and your aesthetic goals. By not using generic prices, we guarantee a transparent quote adjusted exactly to what your case requires."
+        a: "Every body is unique. Dr. Victor Vazquez designs a personalized surgical plan based on your anatomy, the techniques required, the operating room time and your aesthetic goals. By not using generic prices, we guarantee a transparent quote adjusted exactly to what your case requires."
       },
       {
         q: "Do you offer financing plans?",

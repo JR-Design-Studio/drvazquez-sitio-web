@@ -101,7 +101,7 @@ export function Home({ lang }: { lang: Lang }) {
             VV Body Design
           </h2>
           <p className="mt-3 max-w-[30rem] font-open text-[17px] leading-snug text-navy">
-            {t("VV Body Design es un conjunto de procedimientos, técnicas y tecnologías que selecciona el Dr Victor Vázquez para cada una de sus pacientes, tomando en cuenta sus antecedentes, anatomía única y objetivos. Todo desde una perspectiva de naturalidad, armonía y seguridad.", "VV Body Design is the set of procedures, techniques and technologies that Dr. Victor Vázquez selects for each of his patients, taking into account their medical history, unique anatomy and goals. All from a perspective of naturalness, harmony and safety.")}
+            {t("VV Body Design es un conjunto de procedimientos, técnicas y tecnologías que selecciona el Dr Victor Vazquez para cada una de sus pacientes, tomando en cuenta sus antecedentes, anatomía única y objetivos. Todo desde una perspectiva de naturalidad, armonía y seguridad.", "VV Body Design is the set of procedures, techniques and technologies that Dr. Victor Vazquez selects for each of his patients, taking into account their medical history, unique anatomy and goals. All from a perspective of naturalness, harmony and safety.")}
           </p>
           <PillLink href={to("/procedimientos")} className="mt-5">
             {t("Quiero saber el procedimiento ideal para mi", "Find the ideal procedure for me")}

@@ -10,7 +10,7 @@ const { turismo } = IMAGES;
 const requirements = ({ t }: I18n) => [
   {
     title: t("Valoración médica y aprobación previa", "Medical evaluation and prior approval"),
-    text: t("Contar con tu evaluación online completada (cuestionario de salud y fotografías) y la confirmación del Dr. Victor Vázquez de que eres candidata al procedimiento.", "Have your online evaluation completed (health questionnaire and photographs) and confirmation from Dr. Victor Vázquez that you are a candidate for the procedure."),
+    text: t("Contar con tu evaluación online completada (cuestionario de salud y fotografías) y la confirmación del Dr. Victor Vazquez de que eres candidata al procedimiento.", "Have your online evaluation completed (health questionnaire and photographs) and confirmation from Dr. Victor Vazquez that you are a candidate for the procedure."),
   },
   {
     title: t("Estudios preoperatorios:", "Preoperative tests:"),
@@ -61,7 +61,7 @@ export function MedicalTourism({ lang }: { lang: Lang }) {
         </div>
         <div className="section-x">
           <p className="mx-auto mt-6 max-w-[54rem] text-center text-[17px] leading-snug text-navy lg:text-xl">
-            {t("Todo comienza desde la comodidad de tu hogar. A través de nuestro formulario médico y envío de fotografías, el Dr. Victor Vázquez evalúa tu caso personalmente, resuelve tus dudas y diseña tu plan quirúrgico a la medida junto con su presupuesto detallado.", "It all begins from the comfort of your home. Through our medical form and the photographs you send, Dr. Victor Vázquez personally evaluates your case, answers your questions and designs your tailored surgical plan together with a detailed quote.")}
+            {t("Todo comienza desde la comodidad de tu hogar. A través de nuestro formulario médico y envío de fotografías, el Dr. Victor Vazquez evalúa tu caso personalmente, resuelve tus dudas y diseña tu plan quirúrgico a la medida junto con su presupuesto detallado.", "It all begins from the comfort of your home. Through our medical form and the photographs you send, Dr. Victor Vazquez personally evaluates your case, answers your questions and designs your tailored surgical plan together with a detailed quote.")}
           </p>
         </div>
       </section>
@@ -98,7 +98,7 @@ export function MedicalTourism({ lang }: { lang: Lang }) {
         </div>
         <CroppedImage
           asset={turismo.paciente}
-          alt={t("Paciente del Dr. Victor Vázquez", "Patient of Dr. Victor Vázquez")}
+          alt={t("Paciente del Dr. Victor Vazquez", "Patient of Dr. Victor Vazquez")}
           sizes="(min-width: 768px) 24vw, 1px"
           className="hidden w-full self-start md:block"
         />

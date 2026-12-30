@@ -15,24 +15,24 @@ const TEXT: Record<Route, { es: Text; en: Text; hidden?: boolean }> = {
     es: {
       title: "Estética avanzada | NUVVÉ",
       description:
-        "NUVVÉ Aesthetics & Longevity Institute: medicina estética no quirúrgica del Dr. Victor Vázquez.",
+        "NUVVÉ Aesthetics & Longevity Institute: medicina estética no quirúrgica del Dr. Victor Vazquez.",
     },
     en: {
       title: "Advanced aesthetics | NUVVÉ",
       description:
-        "NUVVÉ Aesthetics & Longevity Institute: non-surgical aesthetic medicine by Dr. Victor Vázquez.",
+        "NUVVÉ Aesthetics & Longevity Institute: non-surgical aesthetic medicine by Dr. Victor Vazquez.",
     },
   },
   "/turismo-medico": {
     es: {
       title: "Turismo médico",
       description:
-        "Tu cirugía en México segura: qué necesitas para viajar y realizarte una cirugía plástica con el Dr. Victor Vázquez.",
+        "Tu cirugía en México segura: qué necesitas para viajar y realizarte una cirugía plástica con el Dr. Victor Vazquez.",
     },
     en: {
       title: "Medical tourism",
       description:
-        "Your surgery in Mexico, safely: what you need to travel and have plastic surgery with Dr. Victor Vázquez.",
+        "Your surgery in Mexico, safely: what you need to travel and have plastic surgery with Dr. Victor Vazquez.",
     },
   },
   "/blog": {
@@ -84,9 +84,9 @@ export const siteMetadata = (lang: Lang): Metadata => ({
   title: {
     default:
       lang === "en"
-        ? "Dr. Victor Manuel Vázquez Brambila | Plastic surgeon"
-        : "Dr. Victor Manuel Vázquez Brambila | Cirujano plástico",
-    template: "%s | Dr. Victor Vázquez",
+        ? "Dr. Victor Manuel Vazquez Brambila | Plastic surgeon"
+        : "Dr. Victor Manuel Vazquez Brambila | Cirujano plástico",
+    template: "%s | Dr. Victor Vazquez",
   },
   description:
     lang === "en"

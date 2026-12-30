@@ -1,7 +1,7 @@
 /*
  * Initial blog articles in Spanish. Used once to fill Sanity (see build.ts);
  * from then on the texts are edited in the Studio, not here.
- * BORRADORES: pending review and approval by Dr. Vázquez.
+ * BORRADORES: pending review and approval by Dr. Vazquez.
  */
 
 export type ArticleSection = {

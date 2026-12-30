@@ -21,10 +21,10 @@ export const REVIEWS: Review[] = [
   {
     name: "Karla G.",
     date: "Hace 4 meses",
-    text: "Quiero agradecer al Dr Victor Vázquez y a todo su equipo por la excelente atención que he recibido durante todo mi proceso. Desde la primera consulta me hicieron sentir en confianza y siempre han estado pendientes de mi recuperación, respondiendo todas mis dudas. El doctor es muy dedicado, transmite seguridad y realmente se preocupa por el bienestar de sus pacientes.",
+    text: "Quiero agradecer al Dr Victor Vazquez y a todo su equipo por la excelente atención que he recibido durante todo mi proceso. Desde la primera consulta me hicieron sentir en confianza y siempre han estado pendientes de mi recuperación, respondiendo todas mis dudas. El doctor es muy dedicado, transmite seguridad y realmente se preocupa por el bienestar de sus pacientes.",
     en: {
       date: "4 months ago",
-      text: "I want to thank Dr. Victor Vázquez and his whole team for the excellent care I have received throughout my process. From the first consultation they made me feel at ease, and they have always kept track of my recovery, answering all my questions. The doctor is very dedicated, conveys confidence and truly cares about his patients’ well-being.",
+      text: "I want to thank Dr. Victor Vazquez and his whole team for the excellent care I have received throughout my process. From the first consultation they made me feel at ease, and they have always kept track of my recovery, answering all my questions. The doctor is very dedicated, conveys confidence and truly cares about his patients’ well-being.",
     },
   },
   {
@@ -39,10 +39,10 @@ export const REVIEWS: Review[] = [
   {
     name: "Viviana D.",
     date: "Hace un año",
-    text: "¡Recientemente me sometí a una abdominoplastia con el Dr. Víctor Vázquez y no podría estar más feliz con los resultados! Su equipo, desde el primer día, ha estado en constante comunicación conmigo y siempre responden rápidamente a todas mis preguntas postoperatorias…",
+    text: "¡Recientemente me sometí a una abdominoplastia con el Dr. Víctor Vazquez y no podría estar más feliz con los resultados! Su equipo, desde el primer día, ha estado en constante comunicación conmigo y siempre responden rápidamente a todas mis preguntas postoperatorias…",
     en: {
       date: "A year ago",
-      text: "I recently had a tummy tuck with Dr. Víctor Vázquez and I couldn’t be happier with the results! From day one, his team has been in constant communication with me and always responds quickly to all my postoperative questions…",
+      text: "I recently had a tummy tuck with Dr. Víctor Vazquez and I couldn’t be happier with the results! From day one, his team has been in constant communication with me and always responds quickly to all my postoperative questions…",
     },
   },
   {
@@ -76,10 +76,10 @@ export const REVIEWS: Review[] = [
     name: "Estefanía B.",
     date: "Hace 2 años",
     photo: "/images/reviews/estefania-b.png",
-    text: "Yo me puse implantes mamarios con el Dr. Vázquez hace un año y me encanta mi resultado 🤩 súper atento el y sobre todo su equipo me dio una atención personalizada, recomendado",
+    text: "Yo me puse implantes mamarios con el Dr. Vazquez hace un año y me encanta mi resultado 🤩 súper atento el y sobre todo su equipo me dio una atención personalizada, recomendado",
     en: {
       date: "2 years ago",
-      text: "I got breast implants with Dr. Vázquez a year ago and I love my result 🤩 He is super attentive, and above all his team gave me personalized care, recommended",
+      text: "I got breast implants with Dr. Vazquez a year ago and I love my result 🤩 He is super attentive, and above all his team gave me personalized care, recommended",
     },
   },
   {

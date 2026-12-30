@@ -2,7 +2,7 @@ import type { ArticleSection } from "./es.ts";
 
 /*
  * English version of the initial articles, same order of sections as es.ts.
- * DRAFTS: pending review and approval by Dr. Vázquez.
+ * DRAFTS: pending review and approval by Dr. Vazquez.
  */
 
 export const ARTICLE_CONTENT_EN: Record<string, ArticleSection[]> = {

@@ -11,7 +11,7 @@ export const PRIVACY_SECTIONS: { title: string; blocks: LegalBlock[] }[] = [
     "blocks": [
       {
         "type": "p",
-        "text": "El presente sitio web es propiedad y es operado por el equipo del Dr. Víctor Manuel Vázquez Brambila, especialista en Cirugía Plástica, Estética y Reconstructiva, certificado por el Consejo Mexicano de Cirugía Plástica, Estética y Reconstructiva (CMCPER 2479), identificado comercial y públicamente bajo el nombre Dr. Vazquez Plastic."
+        "text": "El presente sitio web es propiedad y es operado por el equipo del Dr. Víctor Manuel Vazquez Brambila, especialista en Cirugía Plástica, Estética y Reconstructiva, certificado por el Consejo Mexicano de Cirugía Plástica, Estética y Reconstructiva (CMCPER 2479), identificado comercial y públicamente bajo el nombre Dr. Vazquez Plastic."
       },
       {
         "type": "subtitle",
@@ -40,7 +40,7 @@ export const PRIVACY_SECTIONS: { title: string; blocks: LegalBlock[] }[] = [
       },
       {
         "type": "p",
-        "text": "A diferencia de la navegación general del sitio, en las consultas de valoración en línea agendadas formalmente a través de nuestros canales autorizados, el Dr. Víctor Manuel Vázquez Brambila sí emite orientación y recomendaciones médicas preliminares y personalizadas para el paciente, siempre y cuando se haya recibido y revisado su historial clínico completo y las fotografías solicitadas. Estas recomendaciones están sujetas a confirmación mediante exploración física presencial previa a cualquier procedimiento quirúrgico o tratamiento, momento en el cual se determinan de forma definitiva la elegibilidad, los riesgos específicos, las contraindicaciones y el plan de recuperación."
+        "text": "A diferencia de la navegación general del sitio, en las consultas de valoración en línea agendadas formalmente a través de nuestros canales autorizados, el Dr. Víctor Manuel Vazquez Brambila sí emite orientación y recomendaciones médicas preliminares y personalizadas para el paciente, siempre y cuando se haya recibido y revisado su historial clínico completo y las fotografías solicitadas. Estas recomendaciones están sujetas a confirmación mediante exploración física presencial previa a cualquier procedimiento quirúrgico o tratamiento, momento en el cual se determinan de forma definitiva la elegibilidad, los riesgos específicos, las contraindicaciones y el plan de recuperación."
       },
       {
         "type": "p",
@@ -53,7 +53,7 @@ export const PRIVACY_SECTIONS: { title: string; blocks: LegalBlock[] }[] = [
     "blocks": [
       {
         "type": "p",
-        "text": "Las fotografías de antes y después, videos clínicos, casos de estudio y testimonios publicados en este sitio web y en los canales oficiales de Dr. Vazquez Plastic tienen fines exclusivamente informativos e ilustrativos. El material gráfico corresponde a pacientes reales tratados por el Dr. Víctor Manuel Vázquez Brambila o a referencias autorizadas, y su difusión se realiza bajo los protocolos y autorizaciones correspondientes."
+        "text": "Las fotografías de antes y después, videos clínicos, casos de estudio y testimonios publicados en este sitio web y en los canales oficiales de Dr. Vazquez Plastic tienen fines exclusivamente informativos e ilustrativos. El material gráfico corresponde a pacientes reales tratados por el Dr. Víctor Manuel Vazquez Brambila o a referencias autorizadas, y su difusión se realiza bajo los protocolos y autorizaciones correspondientes."
       },
       {
         "type": "p",
@@ -114,11 +114,11 @@ export const PRIVACY_SECTIONS: { title: string; blocks: LegalBlock[] }[] = [
     "blocks": [
       {
         "type": "p",
-        "text": "Todos los derechos de propiedad intelectual sobre este sitio web y su contenido —incluidos de manera enunciativa mas no limitativa textos, guías informativas, logotipos, signos distintivos, la denominación Dr. Vazquez Plastic, fotografías clínicas de antes y después, videos, diseños gráficos, interfaces, código fuente y material descargable— son propiedad exclusiva del Dr. Víctor Manuel Vázquez Brambila o se utilizan bajo las licencias y autorizaciones correspondientes."
+        "text": "Todos los derechos de propiedad intelectual sobre este sitio web y su contenido —incluidos de manera enunciativa mas no limitativa textos, guías informativas, logotipos, signos distintivos, la denominación Dr. Vazquez Plastic, fotografías clínicas de antes y después, videos, diseños gráficos, interfaces, código fuente y material descargable— son propiedad exclusiva del Dr. Víctor Manuel Vazquez Brambila o se utilizan bajo las licencias y autorizaciones correspondientes."
       },
       {
         "type": "p",
-        "text": "Queda estrictamente prohibida la reproducción, copia, descarga, distribución, modificación, publicación, transmisión, uso comercial o extracción automatizada (scraping) de cualquier contenido de este sitio web sin autorización previa y por escrito del titular. El uso no autorizado de este material o de la imagen profesional del Dr. Víctor Manuel Vázquez Brambila podrá dar lugar a las acciones legales que correspondan."
+        "text": "Queda estrictamente prohibida la reproducción, copia, descarga, distribución, modificación, publicación, transmisión, uso comercial o extracción automatizada (scraping) de cualquier contenido de este sitio web sin autorización previa y por escrito del titular. El uso no autorizado de este material o de la imagen profesional del Dr. Víctor Manuel Vazquez Brambila podrá dar lugar a las acciones legales que correspondan."
       }
     ]
   },
@@ -134,7 +134,7 @@ export const PRIVACY_SECTIONS: { title: string; blocks: LegalBlock[] }[] = [
         "items": [
           "Proporcionar información falsa, incompleta o de terceros sin autorización en formularios de contacto, cuestionarios de valoración o reservas de citas.",
           "Intentar vulnerar la seguridad del sitio, interferir con su funcionamiento, realizar envíos automatizados masivos (spam) o acceder sin autorización a sistemas, datos o cuentas vinculadas.",
-          "Utilizar el nombre o la imagen del Dr. Víctor Manuel Vázquez Brambila o de Dr. Vazquez Plastic para fines engañosos, promociones no autorizadas o suplantación de identidad."
+          "Utilizar el nombre o la imagen del Dr. Víctor Manuel Vazquez Brambila o de Dr. Vazquez Plastic para fines engañosos, promociones no autorizadas o suplantación de identidad."
         ]
       },
       {
@@ -176,7 +176,7 @@ export const PRIVACY_SECTIONS: { title: string; blocks: LegalBlock[] }[] = [
       },
       {
         "type": "p",
-        "text": "Las fotografías clínicas que el Usuario envíe voluntariamente a través de nuestros formularios o canales oficiales de Dr. Vazquez Plastic serán tratadas como información confidencial y utilizadas únicamente para fines médicos y de valoración clínica por parte del Dr. Víctor Manuel Vázquez Brambila y su equipo clínico autorizado. En caso de que se requiera darles cualquier uso distinto a la valoración médica (por ejemplo, fines educativos, académicos o ilustrativos en redes sociales o sitio web), se notificará previamente al paciente y se solicitará su autorización mediante un consentimiento especial por escrito."
+        "text": "Las fotografías clínicas que el Usuario envíe voluntariamente a través de nuestros formularios o canales oficiales de Dr. Vazquez Plastic serán tratadas como información confidencial y utilizadas únicamente para fines médicos y de valoración clínica por parte del Dr. Víctor Manuel Vazquez Brambila y su equipo clínico autorizado. En caso de que se requiera darles cualquier uso distinto a la valoración médica (por ejemplo, fines educativos, académicos o ilustrativos en redes sociales o sitio web), se notificará previamente al paciente y se solicitará su autorización mediante un consentimiento especial por escrito."
       }
     ]
   },
@@ -189,7 +189,7 @@ export const PRIVACY_SECTIONS: { title: string; blocks: LegalBlock[] }[] = [
       },
       {
         "type": "p",
-        "text": "El Dr. Víctor Manuel Vázquez Brambila se reserva el derecho de modificar, actualizar o sustituir en cualquier momento los presentes Términos y Condiciones de Uso para reflejar cambios en los servicios ofrecidos, procesos de agendamiento o disposiciones legales aplicables. Las modificaciones entrarán en vigor a partir de su publicación en este sitio web, indicando la fecha de su última actualización en la parte superior del documento. El uso continuo del sitio tras dichos cambios implica la aceptación de los términos actualizados."
+        "text": "El Dr. Víctor Manuel Vazquez Brambila se reserva el derecho de modificar, actualizar o sustituir en cualquier momento los presentes Términos y Condiciones de Uso para reflejar cambios en los servicios ofrecidos, procesos de agendamiento o disposiciones legales aplicables. Las modificaciones entrarán en vigor a partir de su publicación en este sitio web, indicando la fecha de su última actualización en la parte superior del documento. El uso continuo del sitio tras dichos cambios implica la aceptación de los términos actualizados."
       },
       {
         "type": "subtitle",

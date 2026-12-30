@@ -36,7 +36,7 @@ export function FullBody({ lang }: { lang: Lang }) {
           {t(<>Transformación Corporal <em>Integral</em></>, <><em>Complete</em> Body Transformation</>)}
         </h1>
         <p className="mx-auto mt-3 max-w-[62rem] text-[17px] leading-snug lg:text-xl">
-          {t("Un protocolo quirúrgico personalizado que redefine tu silueta tras el embarazo o una pérdida de peso masiva. Diseñado por el Dr. Víctor Manuel Vázquez Brambila para devolver firmeza, proporción y naturalidad en un solo tiempo de recuperación.", "A personalized surgical protocol that redefines your silhouette after pregnancy or massive weight loss. Designed by Dr. Víctor Manuel Vázquez Brambila to restore firmness, proportion and naturalness in a single recovery period.")}
+          {t("Un protocolo quirúrgico personalizado que redefine tu silueta tras el embarazo o una pérdida de peso masiva. Diseñado por el Dr. Víctor Manuel Vazquez Brambila para devolver firmeza, proporción y naturalidad en un solo tiempo de recuperación.", "A personalized surgical protocol that redefines your silhouette after pregnancy or massive weight loss. Designed by Dr. Víctor Manuel Vazquez Brambila to restore firmness, proportion and naturalness in a single recovery period.")}
         </p>
         <PillLink href={to("/valoracion")} className="mt-6">
           {t("Agenda una valoración", "Book an evaluation")}

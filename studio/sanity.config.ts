@@ -6,7 +6,7 @@ import { article } from "./schemas/article";
 import { category } from "./schemas/category";
 
 export default defineConfig({
-  title: "Blog Dr. Vázquez",
+  title: "Blog Dr. Vazquez",
   projectId,
   dataset,
   plugins: [
