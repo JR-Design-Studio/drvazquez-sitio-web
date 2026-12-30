@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
+import { SKELETON } from "@/lib/skeleton";
 
 /** The player that was on screen a moment ago, while a page change is applied. */
 let handover: { name: string; video: HTMLVideoElement } | null = null;
@@ -19,7 +20,7 @@ const markup = (name: string) => {
  * to the new page, so it keeps playing instead of starting over. React does
  * not manage the element (it is plain HTML), which is what allows moving it.
  */
-export function HeroVideoPlayer({ name, blur }: { name: string; blur?: string }) {
+export function HeroVideoPlayer({ name }: { name: string }) {
   const box = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -60,7 +61,7 @@ export function HeroVideoPlayer({ name, blur }: { name: string; blur?: string })
     <div
       ref={box}
       className="absolute inset-0 bg-cover bg-center"
-      style={{ backgroundImage: blur ? `${poster}, url(${blur})` : poster }}
+      style={{ backgroundImage: `${poster}, url(${SKELETON})` }}
       dangerouslySetInnerHTML={{ __html: markup(name) }}
     />
   );

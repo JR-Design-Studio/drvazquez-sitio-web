@@ -1,7 +1,7 @@
 import { createImageUrlBuilder } from "@sanity/image-url";
 import Image from "next/image";
 import { dataset, projectId } from "@/lib/sanity/config";
-import { placeholderProps } from "@/lib/blur";
+import { SKELETON } from "@/lib/skeleton";
 import type { SanityImage } from "@/lib/sanity/blog";
 
 const builder = createImageUrlBuilder({ projectId, dataset });
@@ -36,7 +36,7 @@ export function SanityPhoto({
       height={height}
       sizes={sizes}
       preload={preload}
-      {...placeholderProps(image.lqip)}
+      placeholder={SKELETON}
       className={`h-auto w-full ${className}`}
     />
   );

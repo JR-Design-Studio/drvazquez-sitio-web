@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { BookingForm } from "@/components/BookingForm";
-import { blurOf, placeholderProps } from "@/lib/blur";
+import { SKELETON } from "@/lib/skeleton";
 import { SIZES } from "@/lib/hero-images";
 import { i18n, type Lang } from "@/lib/i18n";
 import { canPayOnline } from "@/lib/stripe";
@@ -15,7 +15,7 @@ export function Booking({ lang }: { lang: Lang }) {
           alt=""
           fill
           preload
-          {...placeholderProps(blurOf("/images/agenda/fondo.jpg"))}
+          placeholder={SKELETON}
           style={{ objectPosition: "50% 25%" }}
           sizes={SIZES.booking}
           className="object-cover"

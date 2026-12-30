@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { preload } from "react-dom";
-import { blurOf } from "@/lib/blur";
 import { HeroVideoPlayer } from "./HeroVideoPlayer";
 
 /**
@@ -23,7 +22,7 @@ export function HeroVideo({
   preload(`/videos/${name}-poster.jpg`, { as: "image", fetchPriority: "high" });
   return (
     <section className={`relative overflow-hidden ${className}`}>
-      <HeroVideoPlayer name={name} blur={blurOf(`/videos/${name}-poster.jpg`)} />
+      <HeroVideoPlayer name={name} />
       {children}
     </section>
   );

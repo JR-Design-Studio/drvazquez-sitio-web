@@ -3,7 +3,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { SocialLinks } from "@/components/SocialLinks";
 import { FAQ } from "@/lib/faq";
 import { CONTACT_EMAIL, CONTACT_PHONE } from "@/lib/site";
-import { blurOf, placeholderProps } from "@/lib/blur";
+import { SKELETON } from "@/lib/skeleton";
 import { SIZES } from "@/lib/hero-images";
 import { i18n, type Lang } from "@/lib/i18n";
 
@@ -18,7 +18,7 @@ export function Contact({ lang }: { lang: Lang }) {
           alt=""
           fill
           preload
-          {...placeholderProps(blurOf("/images/procedimientos/hero.png"))}
+          placeholder={SKELETON}
           style={{ objectPosition: "50% 20%" }}
           sizes={SIZES.contact}
           className="object-cover opacity-80"

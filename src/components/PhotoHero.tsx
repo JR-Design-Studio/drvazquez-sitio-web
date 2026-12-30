@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { blurOf, placeholderProps } from "@/lib/blur";
+import { SKELETON } from "@/lib/skeleton";
 import { SIZES } from "@/lib/hero-images";
 
 /** Full-width photo banner with centered content over an optional tint. */
@@ -20,7 +20,7 @@ export function PhotoHero({
         alt=""
         fill
         preload
-        {...placeholderProps(blurOf(src))}
+        placeholder={SKELETON}
         sizes={SIZES.photoHero}
         className="object-cover"
       />

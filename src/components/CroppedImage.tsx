@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { blurOf, placeholderProps } from "@/lib/blur";
+import { SKELETON } from "@/lib/skeleton";
 
 /** Crop rectangle in source-image fractions: [x, y, width, height]. */
 export type Crop = readonly [number, number, number, number];
@@ -13,6 +13,8 @@ export type CroppedAsset = {
   crop: Crop;
   /** Width / height of the visible frame in Figma. */
   aspect: number;
+  /** Figure without background: it has no rectangle to fill while it loads. */
+  cutout?: boolean;
 };
 
 /** `sizes` for the whole image, which is 1/w times wider than its frame. */
@@ -61,7 +63,7 @@ export function CroppedImage({
         height={asset.height}
         sizes={croppedSizes(asset, sizes)}
         preload={preload}
-        {...placeholderProps(blurOf(asset.src))}
+        placeholder={asset.cutout ? "empty" : SKELETON}
         className={`absolute max-w-none ${imgClassName}`}
         style={{
           left: `${(-x / w) * 100}%`,

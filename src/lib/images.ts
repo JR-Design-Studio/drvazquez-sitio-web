@@ -36,9 +36,9 @@ export const IMAGES = {
     // 118:675
     doctor: img("/images/sobre/doctor.png", 157, 236, [0.0393, 0, 0.9214, 0.7193], 206.8 / 242.8),
     // 118:681 / 118:696 / 118:686 / 118:691
-    udg: img("/images/sobre/udg.png", 134, 134, [0, 0, 1, 1], 1),
+    udg: { ...img("/images/sobre/udg.png", 134, 134, [0, 0, 1, 1], 1), cutout: true },
     totalsafe: img("/images/sobre/totalsafe.png", 343, 134, [0.3053, 0, 0.3894, 1], 1),
-    cmcper: img("/images/sobre/cmcper.png", 113, 113, [0, 0, 1, 1], 1),
+    cmcper: { ...img("/images/sobre/cmcper.png", 113, 113, [0, 0, 1, 1], 1), cutout: true },
     // 118:707
     vvBodyDesign: img("/images/sobre/vv-body-design.png", 2926, 4096, [0.1373, 0.0197, 0.7252, 0.7849], 249.3 / 377.6),
     // 118:723
@@ -85,7 +85,7 @@ export const IMAGES = {
   },
   valoracion: {
     // 141:582 (blog/checklist-viaje-hd.jpg without its background)
-    modelo: img("/images/valoracion/modelo-hd.png", 1600, 2400, [0, 0.2854, 1, 0.6797], 538.44 / 548.9),
+    modelo: { ...img("/images/valoracion/modelo-hd.png", 1600, 2400, [0, 0.2854, 1, 0.6797], 538.44 / 548.9), cutout: true },
   },
   /*
    * PROVISIONAL = low-resolution stand-in taken from the Figma render. Crops
